@@ -258,7 +258,7 @@ In **Site configuration** $\rightarrow$ **Environment variables**, set:
 
 | Variable | Value | Description |
 | :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | `https://velorix-sentinel-backend-staging.onrender.com` | Base URL of staging backend API |
+| `VITE_API_BASE_URL` | `https://velorix-sentinel-backend-staging.onrender.com/api/v1` | Versioned API base URL of staging backend (`/api/v1`) |
 
 ### 6.3 CSP and Custom Headers Generation
 

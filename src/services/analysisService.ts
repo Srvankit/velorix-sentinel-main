@@ -10,14 +10,14 @@ import type {
   PacketQuery,
 } from "@/types/analysis";
 
-/** Deep packet inspection endpoints exposed by `/api/v1/analysis`. */
+/** Deep packet inspection endpoints exposed by `/api/v1/analysis` (relative to `/api/v1` base). */
 export const ANALYSIS_ENDPOINTS = {
-  base: "/v1/analysis",
-  start: (fileId: string) => `/v1/analysis/start/${fileId}`,
-  byId: (id: string) => `/v1/analysis/${id}`,
-  summary: (id: string) => `/v1/analysis/${id}/summary`,
-  packets: (id: string) => `/v1/analysis/${id}/packets`,
-  packetById: (id: string, packetId: string) => `/v1/analysis/${id}/packets/${packetId}`,
+  base: "/analysis",
+  start: (fileId: string) => `/analysis/start/${fileId}`,
+  byId: (id: string) => `/analysis/${id}`,
+  summary: (id: string) => `/analysis/${id}/summary`,
+  packets: (id: string) => `/analysis/${id}/packets`,
+  packetById: (id: string, packetId: string) => `/analysis/${id}/packets/${packetId}`,
 } as const;
 
 export const analysisService = {

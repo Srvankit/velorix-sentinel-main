@@ -48,38 +48,67 @@ describe("apiConfig utility (Task 7.3 Unit Tests)", () => {
     it("defaults to local backend when unconfigured in development", () => {
       const config = resolveApiConfig(undefined, false, true);
 
-      expect(config.baseUrl).toBe("http://localhost:8080/api");
+      expect(config.baseUrl).toBe("http://localhost:8080/api/v1");
       expect(config.isUsable).toBe(true);
       expect(config.isRemoteHost).toBe(false);
       expect(config.problem).toBeNull();
+      expect(config.warnings).toEqual([]);
       expect(config.baseUrl).not.toContain("onrender.com");
     });
 
     it("defaults to local backend when empty string in development", () => {
       const config = resolveApiConfig("", false, true);
 
-      expect(config.baseUrl).toBe("http://localhost:8080/api");
+      expect(config.baseUrl).toBe("http://localhost:8080/api/v1");
       expect(config.isUsable).toBe(true);
       expect(config.problem).toBeNull();
+      expect(config.warnings).toEqual([]);
     });
   });
 
-  describe("Explicit URL configuration and trailing slash handling", () => {
-    it("respects a valid absolute HTTPS endpoint", () => {
-      const configured = "https://api.velorix-sentinel.internal/api";
+  describe("Explicit URL configuration, normalization, and warnings", () => {
+    it("respects a valid absolute HTTPS /api/v1 endpoint with zero warnings", () => {
+      const configured = "https://api.velorix-sentinel.internal/api/v1";
       const config = resolveApiConfig(configured, true, false);
 
       expect(config.baseUrl).toBe(configured);
       expect(config.isUsable).toBe(true);
       expect(config.problem).toBeNull();
+      expect(config.warnings).toEqual([]);
     });
 
-    it("strips single and multiple trailing slashes from absolute URLs", () => {
-      const config1 = resolveApiConfig("https://api.example.com/api/", true, false);
-      expect(config1.baseUrl).toBe("https://api.example.com/api");
+    it("strips single and multiple trailing slashes from absolute URLs and records warning", () => {
+      const config1 = resolveApiConfig("https://api.example.com/api/v1/", true, false);
+      expect(config1.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config1.warnings.some((w) => w.includes("trailing slash"))).toBe(true);
 
-      const config2 = resolveApiConfig("https://api.example.com/api///", true, false);
-      expect(config2.baseUrl).toBe("https://api.example.com/api");
+      const config2 = resolveApiConfig("https://api.example.com/api/v1///", true, false);
+      expect(config2.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config2.warnings.some((w) => w.includes("trailing slash"))).toBe(true);
+    });
+
+    it("normalizes and warns when base lacks /v1", () => {
+      const config1 = resolveApiConfig("https://api.example.com/api", true, false);
+      expect(config1.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config1.warnings.some((w) => w.includes("/v1"))).toBe(true);
+
+      const config2 = resolveApiConfig("https://api.example.com", true, false);
+      expect(config2.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config2.warnings.some((w) => w.includes("/api/v1"))).toBe(true);
+
+      const config3 = resolveApiConfig("/api", false, false);
+      expect(config3.baseUrl).toBe("/api/v1");
+      expect(config3.warnings.some((w) => w.includes("/v1"))).toBe(true);
+    });
+
+    it("normalizes and warns when base ends in duplicate /v1/v1", () => {
+      const config1 = resolveApiConfig("https://api.example.com/api/v1/v1", true, false);
+      expect(config1.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config1.warnings.some((w) => w.includes("/v1/v1"))).toBe(true);
+
+      const config2 = resolveApiConfig("https://api.example.com/api/v1/v1/", true, false);
+      expect(config2.baseUrl).toBe("https://api.example.com/api/v1");
+      expect(config2.warnings.length).toBe(2);
     });
 
     it("supports relative reverse proxy URLs and strips trailing slashes", () => {
@@ -88,15 +117,16 @@ describe("apiConfig utility (Task 7.3 Unit Tests)", () => {
       expect(config.baseUrl).toBe("/api/v1");
       expect(config.isUsable).toBe(true);
       expect(config.problem).toBeNull();
+      expect(config.warnings.some((w) => w.includes("trailing slash"))).toBe(true);
     });
   });
 
   describe("Remote preview attempting to reach localhost backend", () => {
     it.each([
-      "http://localhost:8080/api",
-      "http://127.0.0.1:8080/api",
-      "http://0.0.0.0:8080/api",
-      "http://[::1]:8080/api",
+      "http://localhost:8080/api/v1",
+      "http://127.0.0.1:8080/api/v1",
+      "http://0.0.0.0:8080/api/v1",
+      "http://[::1]:8080/api/v1",
     ])(
       "flags unreachable localhost backend when frontend is served from remote host (%s)",
       (url) => {

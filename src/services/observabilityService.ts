@@ -30,32 +30,32 @@ import type {
  * Authentication APIs.
  */
 export const OBSERVABILITY_ENDPOINTS = {
-  health: "/v1/ops/health",
-  services: "/v1/ops/health/services",
+  health: "/ops/health",
+  services: "/ops/health/services",
 
-  metrics: "/v1/ops/metrics",
-  metricSeries: (id: string) => `/v1/ops/metrics/${id}/series`,
+  metrics: "/ops/metrics",
+  metricSeries: (id: string) => `/ops/metrics/${id}/series`,
 
-  logs: "/v1/ops/logs",
-  logExport: "/v1/ops/logs/export",
+  logs: "/ops/logs",
+  logExport: "/ops/logs/export",
 
-  apiMetrics: "/v1/ops/api/endpoints",
-  database: "/v1/ops/database",
+  apiMetrics: "/ops/api/endpoints",
+  database: "/ops/database",
 
-  deployments: "/v1/ops/deployments",
-  currentDeployment: "/v1/ops/deployments/current",
-  rollback: (id: string) => `/v1/ops/deployments/${id}/rollback`,
+  deployments: "/ops/deployments",
+  currentDeployment: "/ops/deployments/current",
+  rollback: (id: string) => `/ops/deployments/${id}/rollback`,
 
-  environments: "/v1/ops/environments",
+  environments: "/ops/environments",
 
-  backups: "/v1/ops/backups",
-  restore: (id: string) => `/v1/ops/backups/${id}/restore`,
+  backups: "/ops/backups",
+  restore: (id: string) => `/ops/backups/${id}/restore`,
 
-  alertRules: "/v1/ops/alerts/rules",
-  dependencies: "/v1/ops/dependencies",
+  alertRules: "/ops/alerts/rules",
+  dependencies: "/ops/dependencies",
 
-  settings: "/v1/ops/settings",
-  devsecops: "/v1/ops/devsecops/checks",
+  settings: "/ops/settings",
+  devsecops: "/ops/devsecops/checks",
 } as const;
 
 /** Flip to `true` when the observability endpoints ship. */

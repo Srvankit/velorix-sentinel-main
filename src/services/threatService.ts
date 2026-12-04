@@ -2,12 +2,12 @@ import { api } from "./apiClient";
 import type { PageResponse } from "@/types/api";
 import type { DetectionRule, Threat, ThreatQuery, ThreatStats } from "@/types/threats";
 
-/** Detection engine endpoints exposed by `/api/v1/threats`. */
+/** Detection engine endpoints exposed by `/api/v1/threats` (relative to `/api/v1` base). */
 export const THREAT_ENDPOINTS = {
-  base: "/v1/threats",
-  stats: "/v1/threats/stats",
-  rules: "/v1/threats/rules",
-  byId: (id: string) => `/v1/threats/${id}`,
+  base: "/threats",
+  stats: "/threats/stats",
+  rules: "/threats/rules",
+  byId: (id: string) => `/threats/${id}`,
 } as const;
 
 export const threatService = {

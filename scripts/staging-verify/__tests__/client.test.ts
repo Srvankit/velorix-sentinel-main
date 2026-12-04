@@ -47,4 +47,10 @@ describe("Staging API Client", () => {
     client.setSession(null);
     expect(client.getSession()).toBeNull();
   });
+
+  it("normalizes /api/v1 or /api suffix from constructor baseUrl", () => {
+    expect(new StagingApiClient("https://host/api/v1/").baseUrl).toBe("https://host");
+    expect(new StagingApiClient("https://host/api").baseUrl).toBe("https://host");
+    expect(new StagingApiClient("https://host/").baseUrl).toBe("https://host");
+  });
 });

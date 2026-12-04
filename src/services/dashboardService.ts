@@ -8,14 +8,14 @@ import type {
   ThreatRecord,
 } from "@/types/dashboard";
 
-/** Security operations dashboard endpoints exposed by `/api/v1/dashboard`. */
+/** Security operations dashboard endpoints exposed by `/api/v1/dashboard` (relative to `/api/v1` base). */
 export const DASHBOARD_ENDPOINTS = {
-  summary: "/v1/dashboard/summary",
-  charts: "/v1/dashboard/charts",
-  recentAnalysis: "/v1/dashboard/recent-analysis",
-  recentThreats: "/v1/dashboard/recent-threats",
-  activity: "/v1/dashboard/activity",
-  systemHealth: "/v1/dashboard/system-health",
+  summary: "/dashboard/summary",
+  charts: "/dashboard/charts",
+  recentAnalysis: "/dashboard/recent-analysis",
+  recentThreats: "/dashboard/recent-threats",
+  activity: "/dashboard/activity",
+  systemHealth: "/dashboard/system-health",
 } as const;
 
 export const dashboardService = {

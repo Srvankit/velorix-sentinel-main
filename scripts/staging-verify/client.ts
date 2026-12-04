@@ -93,7 +93,11 @@ export interface RawHttpResponse {
 export class StagingApiClient {
   private session: TokenSession | null = null;
 
-  constructor(public readonly baseUrl: string) {}
+  public readonly baseUrl: string;
+
+  constructor(baseUrl: string) {
+    this.baseUrl = baseUrl.replace(/\/+$/, "").replace(/\/api(?:\/v1)?$/i, "");
+  }
 
   public getSession(): TokenSession | null {
     return this.session;

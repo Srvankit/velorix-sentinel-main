@@ -170,14 +170,14 @@ describe("Frontend Netlify Security Headers & CSP (Task 5.4, H8)", () => {
         PRODUCTION_BACKEND_ORIGIN,
       } = await import("../../scripts/generate-headers.js");
 
-      // Staging URL input
+      // Staging URL input with /api/v1 base path
       const stagingOrigin = resolveBackendOrigin(
-        "https://velorix-sentinel-backend-staging.onrender.com/api",
+        "https://velorix-sentinel-backend-staging.onrender.com/api/v1",
       );
       expect(stagingOrigin).toBe(STAGING_BACKEND_ORIGIN);
 
       const stagingCsp = buildContentSecurityPolicy(
-        "https://velorix-sentinel-backend-staging.onrender.com/api",
+        "https://velorix-sentinel-backend-staging.onrender.com/api/v1",
       );
       expect(stagingCsp).toContain(
         `connect-src 'self' ${STAGING_BACKEND_ORIGIN} https://*.supabase.co;`,

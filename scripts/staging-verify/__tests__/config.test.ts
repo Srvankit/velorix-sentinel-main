@@ -50,4 +50,20 @@ describe("Staging Verification Config Loader", () => {
       process.env = saved;
     }
   });
+
+  it("strips /api/v1 or /api suffix from STAGING_API_URL so origin-relative endpoints never double-prefix", () => {
+    const cfgV1 = loadConfig({
+      STAGING_API_URL: "https://velorix-sentinel-staging.onrender.com/api/v1/",
+      STAGING_TEST_EMAIL: "tester@velorix.test",
+      STAGING_TEST_PASSWORD: "TestPassword123!",
+    });
+    expect(cfgV1.apiUrl).toBe("https://velorix-sentinel-staging.onrender.com");
+
+    const cfgApi = loadConfig({
+      STAGING_API_URL: "https://velorix-sentinel-staging.onrender.com/api",
+      STAGING_TEST_EMAIL: "tester@velorix.test",
+      STAGING_TEST_PASSWORD: "TestPassword123!",
+    });
+    expect(cfgApi.apiUrl).toBe("https://velorix-sentinel-staging.onrender.com");
+  });
 });

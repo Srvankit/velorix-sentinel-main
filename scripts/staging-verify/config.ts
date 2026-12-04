@@ -69,7 +69,7 @@ export function loadConfig(optionsOrEnv?: NodeJS.ProcessEnv | LoadConfigOptions)
   const skipUi = forceSkipUi !== undefined ? forceSkipUi : env.STAGING_SKIP_UI === "true";
 
   return {
-    apiUrl: apiUrl!.replace(/\/+$/, ""),
+    apiUrl: apiUrl!.replace(/\/+$/, "").replace(/\/api(?:\/v1)?$/i, ""),
     frontendUrl: frontendUrl.replace(/\/+$/, ""),
     testEmail: testEmail!,
     testPassword: testPassword!,

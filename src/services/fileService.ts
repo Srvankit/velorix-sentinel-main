@@ -2,11 +2,11 @@ import { api, httpClient } from "./apiClient";
 import type { ApiResponse, PageResponse } from "@/types/api";
 import type { UploadedFile, UploadedFileQuery } from "@/types/file";
 
-/** Capture ingestion endpoints exposed by `/api/v1/files`. */
+/** Capture ingestion endpoints exposed by `/api/v1/files` (relative to `/api/v1` base). */
 export const FILE_ENDPOINTS = {
-  base: "/v1/files",
-  upload: "/v1/files/upload",
-  byId: (id: string) => `/v1/files/${id}`,
+  base: "/files",
+  upload: "/files/upload",
+  byId: (id: string) => `/files/${id}`,
 } as const;
 
 export const fileService = {

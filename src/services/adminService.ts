@@ -31,45 +31,45 @@ import type {
  * Authentication APIs, which remain owned by their existing services.
  */
 export const ADMIN_ENDPOINTS = {
-  overview: "/v1/admin/overview",
-  activity: "/v1/admin/activity",
+  overview: "/admin/overview",
+  activity: "/admin/activity",
 
-  organizations: "/v1/admin/organizations",
-  organizationById: (id: string) => `/v1/admin/organizations/${id}`,
+  organizations: "/admin/organizations",
+  organizationById: (id: string) => `/admin/organizations/${id}`,
   businessUnits: (organizationId: string) =>
-    `/v1/admin/organizations/${organizationId}/business-units`,
+    `/admin/organizations/${organizationId}/business-units`,
 
-  users: "/v1/admin/users",
-  userById: (id: string) => `/v1/admin/users/${id}`,
-  bulkUsers: "/v1/admin/users/bulk",
+  users: "/admin/users",
+  userById: (id: string) => `/admin/users/${id}`,
+  bulkUsers: "/admin/users/bulk",
 
-  roles: "/v1/admin/roles",
-  roleById: (id: string) => `/v1/admin/roles/${id}`,
+  roles: "/admin/roles",
+  roleById: (id: string) => `/admin/roles/${id}`,
 
-  workspaces: "/v1/admin/workspaces",
-  workspaceById: (id: string) => `/v1/admin/workspaces/${id}`,
+  workspaces: "/admin/workspaces",
+  workspaceById: (id: string) => `/admin/workspaces/${id}`,
 
-  policies: "/v1/admin/policies",
-  policyById: (id: string) => `/v1/admin/policies/${id}`,
+  policies: "/admin/policies",
+  policyById: (id: string) => `/admin/policies/${id}`,
 
-  integrations: "/v1/admin/integrations",
-  apiKeys: "/v1/admin/integrations/api-keys",
-  webhooks: "/v1/admin/integrations/webhooks",
+  integrations: "/admin/integrations",
+  apiKeys: "/admin/integrations/api-keys",
+  webhooks: "/admin/integrations/webhooks",
 
-  auditLogs: "/v1/admin/audit-logs",
-  auditExport: "/v1/admin/audit-logs/export",
+  auditLogs: "/admin/audit-logs",
+  auditExport: "/admin/audit-logs/export",
 
-  sessions: "/v1/admin/sessions",
-  revokeSession: (id: string) => `/v1/admin/sessions/${id}/revoke`,
+  sessions: "/admin/sessions",
+  revokeSession: (id: string) => `/admin/sessions/${id}/revoke`,
 
-  billing: "/v1/admin/billing",
-  invoices: "/v1/admin/billing/invoices",
+  billing: "/admin/billing",
+  invoices: "/admin/billing/invoices",
 
-  mfa: "/v1/admin/security/mfa",
-  identityProviders: "/v1/admin/security/identity-providers",
+  mfa: "/admin/security/mfa",
+  identityProviders: "/admin/security/identity-providers",
 
-  systemConfiguration: "/v1/admin/system/configuration",
-  accountPreferences: "/v1/admin/account/preferences",
+  systemConfiguration: "/admin/system/configuration",
+  accountPreferences: "/admin/account/preferences",
 } as const;
 
 /** Flip to `true` when the administration endpoints ship. */

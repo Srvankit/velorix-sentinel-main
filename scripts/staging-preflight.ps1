@@ -51,7 +51,7 @@ if ([string]::IsNullOrWhiteSpace($FrontendUrl) -or [string]::IsNullOrWhiteSpace(
 }
 
 $FrontendUrl = $FrontendUrl.TrimEnd('/')
-$BackendUrl = $BackendUrl.TrimEnd('/')
+$BackendUrl = $BackendUrl.TrimEnd('/') -replace '/api(?:/v1)?$', ''
 if (-not [string]::IsNullOrWhiteSpace($SupabaseUrl)) {
     $SupabaseUrl = $SupabaseUrl.TrimEnd('/')
 }
@@ -241,7 +241,7 @@ if ([string]::IsNullOrWhiteSpace($evilCors)) {
 
 # Legitimate staging frontend probe
 $stagingHeaders = @{ "Origin" = $FrontendUrl }
-$stagingProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/auth/me" -Headers $stagingHeaders -TimeoutSec 10
+$stagingProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/v1/auth/me" -Headers $stagingHeaders -TimeoutSec 10
 $stagingCors = $null
 foreach ($key in $stagingProbe.Headers.Keys) {
     if ($key -like "*Access-Control-Allow-Origin*") {
@@ -319,26 +319,26 @@ if ($frontendProbe.Content -match "localhost:8080" -or $frontendProbe.Content -m
 # Check 7: Unauthenticated Endpoint Gating
 # ------------------------------------------------------------------------------
 Write-SectionHeader "Check 7: Unauthenticated API Endpoint Gating"
-$capturesProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/captures" -TimeoutSec 10
-$dashboardProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/dashboard/stats" -TimeoutSec 10
+$filesProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/v1/files" -TimeoutSec 10
+$dashboardProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/v1/dashboard/summary" -TimeoutSec 10
 
-if ($capturesProbe.StatusCode -eq 401) {
-    Log-Pass "GET /api/captures correctly returns HTTP 401 Unauthorized"
+if ($filesProbe.StatusCode -eq 401) {
+    Log-Pass "GET /api/v1/files correctly returns HTTP 401 Unauthorized"
 } else {
-    Log-Fail "Check 7" "GET /api/captures returned unexpected HTTP status: $($capturesProbe.StatusCode) (expected 401)"
+    Log-Fail "Check 7" "GET /api/v1/files returned unexpected HTTP status: $($filesProbe.StatusCode) (expected 401)"
 }
 
 if ($dashboardProbe.StatusCode -eq 401) {
-    Log-Pass "GET /api/dashboard/stats correctly returns HTTP 401 Unauthorized"
+    Log-Pass "GET /api/v1/dashboard/summary correctly returns HTTP 401 Unauthorized"
 } else {
-    Log-Fail "Check 7" "GET /api/dashboard/stats returned unexpected HTTP status: $($dashboardProbe.StatusCode) (expected 401)"
+    Log-Fail "Check 7" "GET /api/v1/dashboard/summary returned unexpected HTTP status: $($dashboardProbe.StatusCode) (expected 401)"
 }
 
 # ------------------------------------------------------------------------------
 # Check 8: Rate Limiter Burst Test
 # ------------------------------------------------------------------------------
 Write-SectionHeader "Check 8: Login Rate Limiter Burst Test"
-Log-Info "Firing 6 rapid POST requests to /api/auth/login to verify rate limit enforcement..."
+Log-Info "Firing 6 rapid POST requests to /api/v1/auth/login to verify rate limit enforcement..."
 
 $burst429 = $false
 $lastStatus = 0
@@ -346,7 +346,7 @@ $lastStatus = 0
 for ($attempt = 1; $attempt -le 6; $attempt++) {
     $burstBody = '{"email":"preflight-rate-limit-check@velorix.net","password":"InvalidPreflightPassword123!"}'
     $burstHeaders = @{ "Content-Type" = "application/json" }
-    $loginProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/auth/login" -Method "POST" -Headers $burstHeaders -Body $burstBody -TimeoutSec 5
+    $loginProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/v1/auth/login" -Method "POST" -Headers $burstHeaders -Body $burstBody -TimeoutSec 5
     $lastStatus = $loginProbe.StatusCode
     Log-Info "Burst attempt $attempt/6 returned HTTP $lastStatus"
     if ($lastStatus -eq 429) {
@@ -386,10 +386,10 @@ if (-not [string]::IsNullOrWhiteSpace($SupabaseUrl) -and -not [string]::IsNullOr
 # Check 10: HTTP Method Tampering
 # ------------------------------------------------------------------------------
 Write-SectionHeader "Check 10: HTTP Method Tampering & Gating"
-$tamperProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/auth/login" -Method "PUT" -Body '{"test":true}' -TimeoutSec 10
+$tamperProbe = Invoke-HttpProbe -Uri "$BackendUrl/api/v1/auth/login" -Method "PUT" -Body '{"test":true}' -TimeoutSec 10
 
 if ($tamperProbe.StatusCode -eq 405) {
-    Log-Pass "Unsupported PUT /api/auth/login returned HTTP 405 Method Not Allowed"
+    Log-Pass "Unsupported PUT /api/v1/auth/login returned HTTP 405 Method Not Allowed"
 } elseif ($tamperProbe.StatusCode -in @(404, 403, 401)) {
     Log-Pass "Unsupported PUT request safely rejected with HTTP $($tamperProbe.StatusCode)"
 } else {
