@@ -17,8 +17,8 @@ import type {
 /**
  * Authentication endpoints exposed by the Spring Security / JWT backend.
  *
- * Paths are relative to `API_BASE_URL` (defaults to `/api`), so they resolve to
- * `/api/auth/*` exactly as the backend contract specifies.
+ * Paths are relative to `API_BASE_URL` (defaults to `http://localhost:8080/api/v1`), so they
+ * resolve to `/api/v1/auth/*` exactly as the backend contract specifies.
  */
 export const AUTH_ENDPOINTS = {
   register: "/auth/register",

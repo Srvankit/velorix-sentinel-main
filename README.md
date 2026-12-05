@@ -102,14 +102,14 @@ npm ci
 npm run dev
 ```
 
-`VITE_API_BASE_URL` should include the `/api` context path. On Netlify, set it to `https://velorix-sentinel-backend.onrender.com/api`; the backend allows the Netlify origin and handles credentialed JSON preflight requests directly. For local development use `http://localhost:8081/api`.
+`VITE_API_BASE_URL` should include the `/api/v1` base path. On Netlify, set it to `https://velorix-sentinel-backend.onrender.com/api/v1`; the backend allows the Netlify origin and handles credentialed JSON preflight requests directly. For local development use `http://localhost:8080/api/v1`.
 
 
 ## Running the stack locally
 
 1. Start PostgreSQL or create a Supabase project. For Supabase, use the session-pooler JDBC URL and credentials documented in `backend/README.md`.
 2. Copy `backend/.env.example`, set `JWT_SECRET` (`openssl rand -base64 64`) and the database credentials, then run `mvn spring-boot:run` from `backend/`.
-3. Run the frontend with `npm run dev`. It always calls the absolute `VITE_API_BASE_URL`; point it at `http://localhost:8081/api` only if you deliberately want the local API instead of the deployed one.
+3. Run the frontend with `npm run dev`. It always calls the absolute `VITE_API_BASE_URL`; point it at `http://localhost:8080/api/v1` only if you deliberately want the local API instead of the deployed one.
 
 ## Automated Test Suites
 

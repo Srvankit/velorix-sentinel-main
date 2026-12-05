@@ -19,22 +19,22 @@ import type {
  * figures by setting `GOVERNANCE_BACKEND_READY` to true — no component edits.
  */
 export const GOVERNANCE_ENDPOINTS = {
-  executiveOverview: "/v1/governance/executive/overview",
-  executiveAnalytics: "/v1/governance/executive/analytics",
-  boardBriefing: "/v1/governance/executive/board",
-  reports: "/v1/governance/reports",
-  reportById: (id: string) => `/v1/governance/reports/${id}`,
-  generateReport: "/v1/governance/reports/generate",
-  exportReport: (id: string) => `/v1/governance/reports/${id}/export`,
-  schedules: "/v1/governance/reports/schedules",
-  scheduleById: (id: string) => `/v1/governance/reports/schedules/${id}`,
-  compliance: "/v1/governance/compliance",
-  complianceFramework: (framework: FrameworkId) => `/v1/governance/compliance/${framework}`,
-  risk: "/v1/governance/risk",
-  riskRegister: "/v1/governance/risk/register",
-  audit: "/v1/governance/audit",
-  auditEvidence: "/v1/governance/audit/evidence",
-  exportJobs: "/v1/governance/exports",
+  executiveOverview: "/governance/executive/overview",
+  executiveAnalytics: "/governance/executive/analytics",
+  boardBriefing: "/governance/executive/board",
+  reports: "/governance/reports",
+  reportById: (id: string) => `/governance/reports/${id}`,
+  generateReport: "/governance/reports/generate",
+  exportReport: (id: string) => `/governance/reports/${id}/export`,
+  schedules: "/governance/reports/schedules",
+  scheduleById: (id: string) => `/governance/reports/schedules/${id}`,
+  compliance: "/governance/compliance",
+  complianceFramework: (framework: FrameworkId) => `/governance/compliance/${framework}`,
+  risk: "/governance/risk",
+  riskRegister: "/governance/risk/register",
+  audit: "/governance/audit",
+  auditEvidence: "/governance/audit/evidence",
+  exportJobs: "/governance/exports",
 } as const;
 
 /** Flip to `true` when the governance endpoints ship. */

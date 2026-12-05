@@ -130,6 +130,19 @@ export async function setupMockBackend(
     const path = url.pathname;
     const method = request.method();
 
+    if (path.includes("/v1/v1")) {
+      return route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({
+          success: false,
+          code: "NOT_FOUND",
+          message: `Duplicate /v1/v1 path rejected by mock backend: ${path}`,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+    }
+
     const ok = (data: unknown, message = "Success", status = 200) => {
       return route.fulfill({
         status,

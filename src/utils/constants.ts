@@ -10,7 +10,7 @@ export const APP_DESCRIPTION =
  * API configuration lives in a single module (`@/utils/apiConfig`) that resolves
  * and validates `VITE_API_BASE_URL`. Re-exported here for convenience.
  */
-export { API_BASE_URL, API_TIMEOUT_MS, apiConfig } from "./apiConfig";
+export { API_BASE_URL, API_TIMEOUT_MS, apiConfig, getApiRootUrl } from "./apiConfig";
 
 export const ROUTES = {
   home: "/",

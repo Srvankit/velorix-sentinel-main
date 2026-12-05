@@ -31,9 +31,11 @@ if [[ -z "$FRONTEND_URL" || -z "$BACKEND_URL" ]]; then
     exit 1
 fi
 
-# Strip trailing slashes
+# Strip trailing slashes and optional /api or /api/v1 suffix so BACKEND_URL is always host origin
 FRONTEND_URL="${FRONTEND_URL%/}"
 BACKEND_URL="${BACKEND_URL%/}"
+BACKEND_URL="${BACKEND_URL%/api/v1}"
+BACKEND_URL="${BACKEND_URL%/api}"
 SUPABASE_URL="${SUPABASE_URL%/}"
 
 PASSED_COUNT=0
@@ -148,7 +150,7 @@ else
 fi
 
 # Probe legitimate staging frontend origin
-STAGING_CORS_HEADER=$(curl -s -k -I -H "Origin: $FRONTEND_URL" --max-time 10 "$BACKEND_URL/api/auth/me" 2>/dev/null | grep -i "access-control-allow-origin" || true)
+STAGING_CORS_HEADER=$(curl -s -k -I -H "Origin: $FRONTEND_URL" --max-time 10 "$BACKEND_URL/api/v1/auth/me" 2>/dev/null | grep -i "access-control-allow-origin" || true)
 
 if [[ "$STAGING_CORS_HEADER" =~ $FRONTEND_URL ]]; then
     log_pass "Allowed staging frontend origin $FRONTEND_URL received matching CORS header"
@@ -211,33 +213,33 @@ fi
 # Check 7: Unauthenticated Endpoint Gating (401 Unauthorized expected)
 # ------------------------------------------------------------------------------
 log_header "Check 7: Unauthenticated API Endpoint Gating"
-CAPTURES_CODE=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 10 "$BACKEND_URL/api/captures" 2>/dev/null || echo "000")
-DASHBOARD_CODE=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 10 "$BACKEND_URL/api/dashboard/stats" 2>/dev/null || echo "000")
+FILES_CODE=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 10 "$BACKEND_URL/api/v1/files" 2>/dev/null || echo "000")
+DASHBOARD_CODE=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 10 "$BACKEND_URL/api/v1/dashboard/summary" 2>/dev/null || echo "000")
 
-if [[ "$CAPTURES_CODE" == "401" ]]; then
-    log_pass "GET /api/captures correctly returns HTTP 401 Unauthorized"
+if [[ "$FILES_CODE" == "401" ]]; then
+    log_pass "GET /api/v1/files correctly returns HTTP 401 Unauthorized"
 else
-    log_fail "Check 7" "GET /api/captures returned unexpected HTTP status: $CAPTURES_CODE (expected 401)"
+    log_fail "Check 7" "GET /api/v1/files returned unexpected HTTP status: $FILES_CODE (expected 401)"
 fi
 
 if [[ "$DASHBOARD_CODE" == "401" ]]; then
-    log_pass "GET /api/dashboard/stats correctly returns HTTP 401 Unauthorized"
+    log_pass "GET /api/v1/dashboard/summary correctly returns HTTP 401 Unauthorized"
 else
-    log_fail "Check 7" "GET /api/dashboard/stats returned unexpected HTTP status: $DASHBOARD_CODE (expected 401)"
+    log_fail "Check 7" "GET /api/v1/dashboard/summary returned unexpected HTTP status: $DASHBOARD_CODE (expected 401)"
 fi
 
 # ------------------------------------------------------------------------------
 # Check 8: Rate Limiter Burst Test
 # ------------------------------------------------------------------------------
 log_header "Check 8: Login Rate Limiter Burst Test"
-log_info "Firing 6 rapid POST requests to /api/auth/login to verify IP rate limit enforcement..."
+log_info "Firing 6 rapid POST requests to /api/v1/auth/login to verify IP rate limit enforcement..."
 
 BURST_429_DETECTED=false
 LAST_STATUS="000"
 
 for attempt in {1..6}; do
     LAST_STATUS=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 5 \
-        -X POST "$BACKEND_URL/api/auth/login" \
+        -X POST "$BACKEND_URL/api/v1/auth/login" \
         -H "Content-Type: application/json" \
         -d '{"email":"preflight-rate-limit-check@velorix.net","password":"InvalidPreflightPassword123!"}' \
         2>/dev/null || echo "000")
@@ -282,12 +284,12 @@ fi
 # ------------------------------------------------------------------------------
 log_header "Check 10: HTTP Method Tampering & Gating"
 METHOD_CODE=$(curl -s -k -o /dev/null -w "%{http_code}" --max-time 10 \
-    -X PUT "$BACKEND_URL/api/auth/login" \
+    -X PUT "$BACKEND_URL/api/v1/auth/login" \
     -H "Content-Type: application/json" \
     -d '{"test":true}' 2>/dev/null || echo "000")
 
 if [[ "$METHOD_CODE" == "405" ]]; then
-    log_pass "Unsupported PUT /api/auth/login returned HTTP 405 Method Not Allowed"
+    log_pass "Unsupported PUT /api/v1/auth/login returned HTTP 405 Method Not Allowed"
 elif [[ "$METHOD_CODE" == "404" || "$METHOD_CODE" == "403" || "$METHOD_CODE" == "401" ]]; then
     log_pass "Unsupported PUT request safely rejected with HTTP $METHOD_CODE"
 else

@@ -77,7 +77,7 @@ Generate a strong alphanumeric password of at least 32 characters:
 | 35 | `SWAGGER_ENABLED` | Backend | Optional | No | Render Web Service | `false` | `ProductionProfileValidator.java:286-291` | [ ] | [ ] |
 | 36 | `LOG_LEVEL_APP` | Backend | Optional | No | Render Web Service | `INFO` | `application-prod.yml:48` | [ ] | [ ] |
 | 37 | `LOG_STRUCTURED_FORMAT` | Backend | Optional | No | Render Web Service | `ecs` (Elastic Common Schema) | `application-prod.yml:45` | [ ] | [ ] |
-| 38 | `VITE_API_BASE_URL` | Frontend | **Mandatory** | No | Netlify Site Settings | `https://<PROD_BACKEND_DOMAIN>/api` | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
+| 38 | `VITE_API_BASE_URL` | Frontend | **Mandatory** | No | Netlify Site Settings | `https://<PROD_BACKEND_DOMAIN>/api/v1` | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
 | 39 | `VITE_FEEDBACK_EMAIL` | Frontend | **Launch Blocker** | No | Netlify Site Settings | Real monitored email (e.g. `support@yourdomain.com`) | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
 
 ---
@@ -102,11 +102,11 @@ These variables have production-grade defaults in `application.yml` and only req
 | Variable Name | Default | Scope / Protection Target |
 |---|---|---|
 | `RATE_LIMIT_ENABLED` | `true` | Master rate limiting switch |
-| `RATE_LIMIT_LOGIN_IP_CAPACITY` | `5` / `PT1M` | Brute force IP protection on `/api/auth/login` |
-| `RATE_LIMIT_LOGIN_EMAIL_CAPACITY` | `10` / `PT1M` | Targeted account protection on `/api/auth/login` |
-| `RATE_LIMIT_REGISTER_IP_CAPACITY` | `3` / `PT1H` | Registration spam protection on `/api/auth/register` |
-| `RATE_LIMIT_FORGOT_PASSWORD_CAPACITY` | `3` / `PT15M` | Email enumeration protection on `/api/auth/forgot-password` |
-| `RATE_LIMIT_FILE_UPLOAD_CAPACITY` | `10` / `PT1H` | Ingestion bandwidth protection on `/api/captures/upload` |
+| `RATE_LIMIT_LOGIN_IP_CAPACITY` | `5` / `PT1M` | Brute force IP protection on `/api/v1/auth/login` |
+| `RATE_LIMIT_LOGIN_EMAIL_CAPACITY` | `10` / `PT1M` | Targeted account protection on `/api/v1/auth/login` |
+| `RATE_LIMIT_REGISTER_IP_CAPACITY` | `3` / `PT1H` | Registration spam protection on `/api/v1/auth/register` |
+| `RATE_LIMIT_FORGOT_PASSWORD_CAPACITY` | `3` / `PT15M` | Email enumeration protection on `/api/v1/auth/forgot-password` |
+| `RATE_LIMIT_FILE_UPLOAD_CAPACITY` | `10` / `PT1H` | Ingestion bandwidth protection on `/api/v1/files/upload` |
 | `RATE_LIMIT_GENERAL_API_CAPACITY` | `120` / `PT1M` | General API client burst protection |
 | `RATE_LIMIT_MAX_BUCKETS` | `50000` | In-memory token bucket cache size bound |
 

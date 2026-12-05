@@ -81,7 +81,7 @@ The onboarding and deployment lifecycle proceeds strictly through these sequenti
 ### Step 6: Netlify Frontend
 1. Create a Netlify site linked to the repository.
 2. In Site Settings > **Build & deploy** > **Environment variables**, set:
-   - `VITE_API_BASE_URL=https://<RENDER_HOST>/api`
+   - `VITE_API_BASE_URL=https://<RENDER_HOST>/api/v1`
    - `VITE_FEEDBACK_EMAIL=support@<your-domain>` *(Must be a real email before public launch!)*
 3. Trigger a build.
 

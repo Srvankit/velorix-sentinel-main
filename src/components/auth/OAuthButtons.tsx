@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { API_BASE_URL } from "@/utils/apiConfig";
+import { getApiRootUrl } from "@/utils/apiConfig";
 
 /**
  * OAuth entry points.
@@ -51,7 +51,7 @@ export function OAuthButtons({ action = "Continue" }: { action?: string }) {
             variant="outline"
             className="w-full"
             onClick={() => {
-              window.location.assign(`${API_BASE_URL}/oauth2/authorization/${p.id}`);
+              window.location.assign(`${getApiRootUrl()}/oauth2/authorization/${p.id}`);
             }}
           >
             {p.icon}

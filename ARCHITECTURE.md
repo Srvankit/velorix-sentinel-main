@@ -139,7 +139,7 @@ Capture file ingestion supports dual-mode storage via `FileStorageService`:
 | `S3_ENDPOINT` | Backend | S3-compatible endpoint (e.g. `https://<ref>.supabase.co/storage/v1/s3`). |
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Backend | Credentials for S3 storage (or container IAM role). |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Backend | Optional SMTP configuration for transactional email. |
-| `VITE_API_BASE_URL` | Frontend | Backend API origin (`https://velorix-sentinel-backend.onrender.com/api`). |
+| `VITE_API_BASE_URL` | Frontend | Versioned backend API base URL (`https://velorix-sentinel-backend.onrender.com/api/v1`). |
 
 ### Production Profile Validation & Guardrails
 

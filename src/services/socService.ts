@@ -17,17 +17,17 @@ import type {
  * setting `SOC_BACKEND_READY` to true — no component changes required.
  */
 export const SOC_ENDPOINTS = {
-  alerts: "/v1/soc/alerts",
-  alertById: (id: string) => `/v1/soc/alerts/${id}`,
-  alertStream: "/v1/soc/alerts/stream",
-  triageQueue: "/v1/soc/alerts/queue",
-  bulkTriage: "/v1/soc/alerts/bulk",
-  systemStatus: "/v1/soc/status",
-  productivity: "/v1/soc/productivity",
-  notifications: "/v1/soc/notifications",
-  notificationRead: (id: string) => `/v1/soc/notifications/${id}/read`,
-  notificationReadAll: "/v1/soc/notifications/read-all",
-  console: "/v1/soc/console",
+  alerts: "/soc/alerts",
+  alertById: (id: string) => `/soc/alerts/${id}`,
+  alertStream: "/soc/alerts/stream",
+  triageQueue: "/soc/alerts/queue",
+  bulkTriage: "/soc/alerts/bulk",
+  systemStatus: "/soc/status",
+  productivity: "/soc/productivity",
+  notifications: "/soc/notifications",
+  notificationRead: (id: string) => `/soc/notifications/${id}/read`,
+  notificationReadAll: "/soc/notifications/read-all",
+  console: "/soc/console",
 } as const;
 
 /**
