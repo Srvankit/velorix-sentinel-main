@@ -250,12 +250,17 @@ describe("Branded surfaces render cleanly with <Logo /> and zero console errors"
     unmountErr();
 
     const head = rootCfg.head();
-    expect(head.links.some((l) => l.rel === "icon" && l.href === "/favicon.svg")).toBe(true);
-    expect(head.links.some((l) => l.rel === "icon" && l.href === "/favicon.ico")).toBe(true);
-    expect(
-      head.links.some((l) => l.rel === "apple-touch-icon" && l.href === "/apple-touch-icon.png"),
-    ).toBe(true);
-    expect(head.links.some((l) => l.rel === "manifest" && l.href === "/site.webmanifest")).toBe(
+    const iconLinks = head.links.filter(
+      (l) => l.rel === "icon" || l.rel === "shortcut icon" || l.rel === "apple-touch-icon",
+    );
+    expect(iconLinks).toEqual([
+      { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
+      { rel: "icon", href: "/favicon-32x32.png?v=2", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png?v=2", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2", sizes: "180x180" },
+    ]);
+    expect(head.links.some((l) => l.rel === "manifest" && l.href === "/site.webmanifest?v=2")).toBe(
       true,
     );
     expect(
