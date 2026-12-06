@@ -3,6 +3,7 @@ import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { UserPlus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 import { AuthError, OAuthButtons, PasswordInput, PasswordStrength } from "@/components/auth";
 import { Spinner } from "@/components/common";
@@ -34,8 +35,8 @@ export const Route = createFileRoute("/register")({
   component: RegisterPage,
 });
 
-function RegisterPage() {
-  const { register: registerAccount } = useAuth();
+export function RegisterPage() {
+  const { register: registerAccount, login } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState<ApiError | null>(null);
 
@@ -62,13 +63,31 @@ function RegisterPage() {
   const onSubmit = handleSubmit(async (values) => {
     setError(null);
     try {
-      await registerAccount({
+      const response = await registerAccount({
         firstName: values.firstName,
         lastName: values.lastName,
         email: values.email,
         password: values.password,
         confirmPassword: values.confirmPassword,
       });
+
+      if (response?.emailVerificationRequired === false) {
+        const cleanEmail = values.email.trim();
+        try {
+          await login({
+            email: cleanEmail,
+            password: values.password,
+            rememberMe: false,
+          });
+          toast.success("Account created. Welcome to Velorix Sentinel.");
+          await navigate({ to: ROUTES.dashboard, replace: true });
+        } catch {
+          toast.success("Account created. Please sign in to continue.");
+          await navigate({ to: ROUTES.login, replace: true });
+        }
+        return;
+      }
+
       await navigate({
         to: ROUTES.verifyEmail,
         search: { email: values.email.trim() },

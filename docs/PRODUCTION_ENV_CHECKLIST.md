@@ -70,18 +70,22 @@ Generate a strong alphanumeric password of at least 32 characters:
 | 28 | `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GITHUB_CLIENT_SECRET` | Backend | Optional | **YES** | Render Web Service | GitHub OAuth Prod Client Secret | `SecurityConfig.java` | [ ] | [ ] |
 | 29 | `BETA_INVITE_ONLY` | Backend | **Mandatory** | No | Render Web Service | `true` (soak) / `false` (public launch) | `BetaProperties.java` | [ ] | [ ] |
 | 30 | `BETA_ALLOWED_EMAILS` | Backend | Optional | No | Render Web Service | `tester1@example.com, @partner.org` | `BetaProperties.java` | [ ] | [ ] |
-| 31 | `ALLOW_LOGGING_EMAIL_FALLBACK` | Backend | **CRITICAL** | No | Render Web Service | **`false`** (MUST stay false in prod) | `ProductionProfileValidator.java:273-281` | [ ] | [ ] |
-| 32 | `ALLOW_FILESYSTEM_STORAGE` | Backend | **CRITICAL** | No | Render Web Service | **`false`** (MUST stay false in prod) | `ProductionProfileValidator.java:232-267` | [ ] | [ ] |
-| 33 | `TRUSTED_PROXIES` | Backend | Optional | No | Render Web Service | Cloudflare / Render proxy CIDR ranges | `application.yml` (`velorix.security.trusted-proxies`) | [ ] | [ ] |
-| 34 | `PORT` | Backend | Optional | No | Render Web Service | `10000` | Render default container port | [ ] | [ ] |
-| 35 | `SWAGGER_ENABLED` | Backend | Optional | No | Render Web Service | `false` | `ProductionProfileValidator.java:286-291` | [ ] | [ ] |
-| 36 | `LOG_LEVEL_APP` | Backend | Optional | No | Render Web Service | `INFO` | `application-prod.yml:48` | [ ] | [ ] |
-| 37 | `LOG_STRUCTURED_FORMAT` | Backend | Optional | No | Render Web Service | `ecs` (Elastic Common Schema) | `application-prod.yml:45` | [ ] | [ ] |
-| 38 | `VITE_API_BASE_URL` | Frontend | **Mandatory** | No | Netlify Site Settings | `https://<PROD_BACKEND_DOMAIN>/api/v1` | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
-| 39 | `VITE_FEEDBACK_EMAIL` | Frontend | **Launch Blocker** | No | Netlify Site Settings | Real monitored email (e.g. `support@yourdomain.com`) | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
-| 40 | `VITE_SITE_URL` | Frontend | Recommended | No | Netlify Site Settings | `https://<PROD_FRONTEND_DOMAIN>` (canonical HTTPS origin for `og:image`) | `siteConfig.ts` (Evaluated at **BUILD TIME**) | [ ] | [ ] |
+| 31 | `REQUIRE_EMAIL_VERIFICATION` | Backend | Optional | No | Render Web Service | `true` (default; set `false` only for public beta without verified domain SMTP) | `AuthProperties.java` / `application.yml` (`velorix.auth.require-email-verification: true`) | [ ] | [ ] |
+| 32 | `ALLOW_LOGGING_EMAIL_FALLBACK` | Backend | **CRITICAL** | No | Render Web Service | **`false`** (MUST stay false in prod) | `ProductionProfileValidator.java:273-281` | [ ] | [ ] |
+| 33 | `ALLOW_FILESYSTEM_STORAGE` | Backend | **CRITICAL** | No | Render Web Service | **`false`** (MUST stay false in prod) | `ProductionProfileValidator.java:232-267` | [ ] | [ ] |
+| 34 | `TRUSTED_PROXIES` | Backend | Optional | No | Render Web Service | Cloudflare / Render proxy CIDR ranges | `application.yml` (`velorix.security.trusted-proxies`) | [ ] | [ ] |
+| 35 | `PORT` | Backend | Optional | No | Render Web Service | `10000` | Render default container port | [ ] | [ ] |
+| 36 | `SWAGGER_ENABLED` | Backend | Optional | No | Render Web Service | `false` | `ProductionProfileValidator.java:286-291` | [ ] | [ ] |
+| 37 | `LOG_LEVEL_APP` | Backend | Optional | No | Render Web Service | `INFO` | `application-prod.yml:48` | [ ] | [ ] |
+| 38 | `LOG_STRUCTURED_FORMAT` | Backend | Optional | No | Render Web Service | `ecs` (Elastic Common Schema) | `application-prod.yml:45` | [ ] | [ ] |
+| 39 | `VITE_API_BASE_URL` | Frontend | **Mandatory** | No | Netlify Site Settings | `https://<PROD_BACKEND_DOMAIN>/api/v1` | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
+| 40 | `VITE_FEEDBACK_EMAIL` | Frontend | **Launch Blocker** | No | Netlify Site Settings | Real monitored email (e.g. `support@yourdomain.com`) | Evaluated at Netlify **BUILD TIME** | [ ] | [ ] |
+| 41 | `VITE_SITE_URL` | Frontend | Recommended | No | Netlify Site Settings | `https://<PROD_FRONTEND_DOMAIN>` (canonical HTTPS origin for `og:image`) | `siteConfig.ts` (Evaluated at **BUILD TIME**) | [ ] | [ ] |
 
 ---
+
+> [!WARNING]
+> **Optional Email Verification (`REQUIRE_EMAIL_VERIFICATION=false`):** Setting `REQUIRE_EMAIL_VERIFICATION=false` allows newly registered users (`is_verified=false`) to log in and upload captures before clicking a verification link (the database keeps `is_verified=false` so OAuth pre-registration takeover protection continues to apply). Startup logs a `WARN` advisory rather than failing. Note that **password reset emails will still not reach external users while the Resend sandbox sender is used** (a verified custom sending domain in Resend is required for password recovery).
 
 ## 2.1 Launch Blocker: Contact Email & Placeholder Verification
 

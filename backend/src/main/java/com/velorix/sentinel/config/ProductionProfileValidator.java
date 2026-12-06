@@ -1,6 +1,7 @@
 package com.velorix.sentinel.config;
 
 import com.velorix.sentinel.config.properties.AppProperties;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.BetaProperties;
 import com.velorix.sentinel.config.properties.CorsProperties;
 import com.velorix.sentinel.config.properties.JwtProperties;
@@ -51,6 +52,7 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
     private final AppProperties appProperties;
     private final ObjectProvider<DataSourceProperties> dataSourcePropertiesProvider;
     private final ObjectProvider<BetaProperties> betaPropertiesProvider;
+    private final ObjectProvider<AuthProperties> authPropertiesProvider;
 
     public ProductionProfileValidator(
             Environment environment,
@@ -59,7 +61,18 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
             StorageProperties storageProperties,
             AppProperties appProperties,
             ObjectProvider<DataSourceProperties> dataSourcePropertiesProvider) {
-        this(environment, jwtProperties, corsProperties, storageProperties, appProperties, dataSourcePropertiesProvider, null);
+        this(environment, jwtProperties, corsProperties, storageProperties, appProperties, dataSourcePropertiesProvider, null, null);
+    }
+
+    public ProductionProfileValidator(
+            Environment environment,
+            JwtProperties jwtProperties,
+            CorsProperties corsProperties,
+            StorageProperties storageProperties,
+            AppProperties appProperties,
+            ObjectProvider<DataSourceProperties> dataSourcePropertiesProvider,
+            ObjectProvider<BetaProperties> betaPropertiesProvider) {
+        this(environment, jwtProperties, corsProperties, storageProperties, appProperties, dataSourcePropertiesProvider, betaPropertiesProvider, null);
     }
 
     @Autowired
@@ -70,7 +83,8 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
             StorageProperties storageProperties,
             AppProperties appProperties,
             ObjectProvider<DataSourceProperties> dataSourcePropertiesProvider,
-            ObjectProvider<BetaProperties> betaPropertiesProvider) {
+            ObjectProvider<BetaProperties> betaPropertiesProvider,
+            ObjectProvider<AuthProperties> authPropertiesProvider) {
         this.environment = environment;
         this.jwtProperties = jwtProperties;
         this.corsProperties = corsProperties;
@@ -78,6 +92,7 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
         this.appProperties = appProperties;
         this.dataSourcePropertiesProvider = dataSourcePropertiesProvider;
         this.betaPropertiesProvider = betaPropertiesProvider;
+        this.authPropertiesProvider = authPropertiesProvider;
     }
 
     @Override
@@ -122,6 +137,7 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
         validateOpenApiGating(violations);
         validateFlywayConfiguration(violations);
         validateBetaInviteOnly();
+        validateEmailVerificationPolicy();
 
         if (!violations.isEmpty() && enforceThrows) {
             throw new ProductionConfigurationException(violations);
@@ -309,6 +325,30 @@ public class ProductionProfileValidator implements SmartInitializingSingleton {
                 inviteOnly ? "ON" : "OFF", entryCount);
         if (inviteOnly && entryCount == 0) {
             log.warn("velorix.beta.invite-only is enabled (BETA_INVITE_ONLY=true), but velorix.beta.allowed-emails (BETA_ALLOWED_EMAILS) has 0 entries. All new registrations will be blocked.");
+        }
+    }
+
+    void validateEmailVerificationPolicy() {
+        AuthProperties auth = authPropertiesProvider != null ? authPropertiesProvider.getIfAvailable() : null;
+        boolean requireEmailVerification;
+        if (auth != null) {
+            requireEmailVerification = auth.isEmailVerificationRequired();
+        } else if (environment.containsProperty("velorix.auth.require-email-verification")) {
+            requireEmailVerification = Boolean.TRUE.equals(
+                    environment.getProperty("velorix.auth.require-email-verification", Boolean.class));
+        } else if (environment.containsProperty("REQUIRE_EMAIL_VERIFICATION")) {
+            requireEmailVerification = Boolean.parseBoolean(
+                    environment.getProperty("REQUIRE_EMAIL_VERIFICATION", "true"));
+        } else {
+            requireEmailVerification = true;
+        }
+
+        log.info("Email verification enforcement: {} (velorix.auth.require-email-verification={})",
+                requireEmailVerification ? "ON" : "OFF", requireEmailVerification);
+        if (!requireEmailVerification) {
+            log.warn("SECURITY ADVISORY: velorix.auth.require-email-verification is disabled (REQUIRE_EMAIL_VERIFICATION=false). "
+                    + "Unverified accounts can log in and upload captures without confirming email ownership. "
+                    + "Password reset emails will still not reach external users while using the Resend sandbox sender.");
         }
     }
 

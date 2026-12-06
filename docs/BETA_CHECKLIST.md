@@ -41,9 +41,10 @@ During the closed beta, registration is restricted by email allowlist:
 
 ### 2.2 Operational Constraints & Governance Policies
 
-1. **Resend Sandbox Delivery Constraint:**
+1. **Resend Sandbox Delivery Constraint & Optional Verification (`REQUIRE_EMAIL_VERIFICATION`):**
    - If using Resend in sandbox mode (prior to custom domain verification), emails can **only be delivered to the account owner's registration email address**.
-   - Inviting external testers requires a verified custom sending domain in Resend. Attempting to deliver verification tokens to unverified domains in sandbox mode will result in delivery failure.
+   - Inviting external testers with strict verification (`REQUIRE_EMAIL_VERIFICATION=true`, default) requires a verified custom sending domain in Resend. Attempting to deliver verification tokens to unverified domains in sandbox mode will result in delivery failure.
+   - For a public beta rollout before custom-domain SMTP is verified, you may set `REQUIRE_EMAIL_VERIFICATION=false` (`velorix.auth.require-email-verification: false`). When `false`, registration attempts verification email delivery without failing if delivery fails, leaves `is_verified=false` in PostgreSQL (preserving OAuth pre-registration takeover defense), allows immediate password login and capture uploads, and logs a `WARN` advisory at startup. **Note:** Password reset emails will still **not** reach external users while the Resend sandbox sender is used.
 
 2. **Creating an Administrator Account for Prometheus Scraping:**
    - The Prometheus scraping endpoint `/actuator/prometheus` strictly requires `ROLE_ADMIN` (`SecurityConfig.java:101`).

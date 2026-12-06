@@ -5,7 +5,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.velorix.sentinel.config.properties.AppProperties;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.CorsProperties;
 import com.velorix.sentinel.config.properties.JwtProperties;
 import com.velorix.sentinel.config.properties.StorageProperties;
@@ -15,6 +20,7 @@ import java.util.Base64;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.mock.env.MockEnvironment;
@@ -402,6 +408,52 @@ class ProductionProfileValidatorUnitTest {
 
         // Should execute smoothly without throwing
         validator.afterSingletonsInstantiated();
+    }
+
+    @Test
+    @DisplayName("REQUIRE_EMAIL_VERIFICATION=false logs prominent WARN and INFO without failing validation")
+    void disabledEmailVerificationLogsAdvisoryWarningWithoutViolation() {
+        MockEnvironment env = new MockEnvironment();
+        env.setActiveProfiles("prod");
+        env.setProperty("spring.datasource.url", VALID_DB_URL);
+        env.setProperty("spring.datasource.password", VALID_DB_PASSWORD);
+        env.setProperty("spring.flyway.clean-disabled", "true");
+        env.setProperty("spring.mail.host", "smtp.resend.com");
+
+        JwtProperties jwtProps = new JwtProperties(VALID_JWT_SECRET, "velorix-sentinel", Duration.ofMinutes(15), Duration.ofDays(7), "Bearer ", "Authorization");
+        CorsProperties corsProps = new CorsProperties(VALID_CORS_ORIGINS, List.of("GET"), List.of("*"), List.of(), true, 3600L);
+        AppProperties appProps = new AppProperties(VALID_FRONTEND_URL, Duration.ofHours(24), Duration.ofMinutes(30), Duration.ofHours(12));
+        StorageProperties.S3Properties s3 = new StorageProperties.S3Properties("velorix-captures-staging", "us-east-1", null, null, null, true, "captures/");
+        StorageProperties storageProps = new StorageProperties("s3", null, null, null, null, s3, 10, null);
+
+        @SuppressWarnings("unchecked")
+        ObjectProvider<AuthProperties> authProvider = mock(ObjectProvider.class);
+        when(authProvider.getIfAvailable()).thenReturn(new AuthProperties(false));
+
+        Logger validatorLogger = (Logger) LoggerFactory.getLogger(ProductionProfileValidator.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        validatorLogger.addAppender(appender);
+
+        try {
+            ProductionProfileValidator validator = new ProductionProfileValidator(
+                    env, jwtProps, corsProps, storageProps, appProps,
+                    mockObjectProvider(VALID_DB_URL, VALID_DB_PASSWORD),
+                    mockBetaProvider(new com.velorix.sentinel.config.properties.BetaProperties(false, List.of())),
+                    authProvider);
+
+            List<String> violations = validator.validate(true);
+            assertThat(violations).isEmpty();
+
+            assertThat(appender.list).anyMatch(event ->
+                    event.getLevel() == Level.INFO
+                            && event.getFormattedMessage().contains("Email verification enforcement: OFF"));
+            assertThat(appender.list).anyMatch(event ->
+                    event.getLevel() == Level.WARN
+                            && event.getFormattedMessage().contains("REQUIRE_EMAIL_VERIFICATION=false"));
+        } finally {
+            validatorLogger.detachAppender(appender);
+        }
     }
 
     @SuppressWarnings("unchecked")

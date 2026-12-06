@@ -1,6 +1,7 @@
 package com.velorix.sentinel.service.impl;
 
 import com.velorix.sentinel.config.properties.AppProperties;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.BetaProperties;
 import com.velorix.sentinel.dto.auth.AuthResponse;
 import com.velorix.sentinel.dto.auth.ChangePasswordRequest;
@@ -102,6 +103,7 @@ public class AuthServiceImpl implements AuthService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final ActivityLogRepository activityLogRepository;
     private final BetaProperties betaProperties;
+    private final AuthProperties authProperties;
 
     public AuthServiceImpl(
             UserRepository userRepository,
@@ -139,7 +141,49 @@ public class AuthServiceImpl implements AuthService {
                 fileStorageService,
                 refreshTokenRepository,
                 activityLogRepository,
-                new BetaProperties(false, List.of()));
+                new BetaProperties(false, List.of()),
+                new AuthProperties(true));
+    }
+
+    public AuthServiceImpl(
+            UserRepository userRepository,
+            UserMapper userMapper,
+            PasswordEncoder passwordEncoder,
+            JwtTokenProvider tokenProvider,
+            AuthenticationManager authenticationManager,
+            RefreshTokenService refreshTokenService,
+            VerificationTokenService verificationTokenService,
+            VerificationTokenRepository verificationTokenRepository,
+            OAuthExchangeCodeRepository oauthExchangeCodeRepository,
+            ActivityLogService activityLogService,
+            EmailService emailService,
+            AppProperties appProperties,
+            CurrentUserProvider currentUserProvider,
+            UploadedFileRepository uploadedFileRepository,
+            FileStorageService fileStorageService,
+            RefreshTokenRepository refreshTokenRepository,
+            ActivityLogRepository activityLogRepository,
+            BetaProperties betaProperties) {
+        this(
+                userRepository,
+                userMapper,
+                passwordEncoder,
+                tokenProvider,
+                authenticationManager,
+                refreshTokenService,
+                verificationTokenService,
+                verificationTokenRepository,
+                oauthExchangeCodeRepository,
+                activityLogService,
+                emailService,
+                appProperties,
+                currentUserProvider,
+                uploadedFileRepository,
+                fileStorageService,
+                refreshTokenRepository,
+                activityLogRepository,
+                betaProperties,
+                new AuthProperties(true));
     }
 
     @Autowired
@@ -161,7 +205,8 @@ public class AuthServiceImpl implements AuthService {
             FileStorageService fileStorageService,
             RefreshTokenRepository refreshTokenRepository,
             ActivityLogRepository activityLogRepository,
-            BetaProperties betaProperties) {
+            BetaProperties betaProperties,
+            AuthProperties authProperties) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
@@ -180,6 +225,7 @@ public class AuthServiceImpl implements AuthService {
         this.refreshTokenRepository = refreshTokenRepository;
         this.activityLogRepository = activityLogRepository;
         this.betaProperties = betaProperties != null ? betaProperties : new BetaProperties(false, List.of());
+        this.authProperties = authProperties != null ? authProperties : new AuthProperties(true);
     }
 
 
@@ -233,7 +279,7 @@ public class AuthServiceImpl implements AuthService {
             throw new UnauthorizedException(INVALID_CREDENTIALS);
         }
 
-        if (!user.isVerified()) {
+        if (authProperties.isEmailVerificationRequired() && !user.isVerified()) {
             SecurityContextHolder.clearContext();
             activityLogService.failure(user, ActivityType.LOGIN_FAILURE, "Unverified email address");
             log.info("Rejected login for unverified user {}", user.getId());
@@ -667,8 +713,17 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private void dispatchVerificationEmail(User user) {
-        String token = verificationTokenService.issue(user, TokenPurpose.EMAIL_VERIFICATION);
-        emailService.sendEmailVerification(user, buildLink("/verify-email", token));
+        try {
+            String token = verificationTokenService.issue(user, TokenPurpose.EMAIL_VERIFICATION);
+            emailService.sendEmailVerification(user, buildLink("/verify-email", token));
+        } catch (RuntimeException ex) {
+            if (!authProperties.isEmailVerificationRequired()) {
+                log.warn("Optional verification email delivery failed for {} (ignored because require-email-verification=false): {}",
+                        EmailLogSanitizer.maskEmail(user.getEmail()), ex.getClass().getSimpleName());
+                return;
+            }
+            throw ex;
+        }
     }
 
     private String buildLink(String path, String token) {

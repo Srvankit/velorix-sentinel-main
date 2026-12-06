@@ -3,6 +3,7 @@ package com.velorix.sentinel.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.velorix.sentinel.config.properties.AppProperties;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.CorsProperties;
 import com.velorix.sentinel.config.properties.JwtProperties;
 import com.velorix.sentinel.config.properties.StorageProperties;
@@ -29,7 +30,8 @@ class ProductionProfileValidatorIntegrationTest {
             JwtProperties.class,
             CorsProperties.class,
             StorageProperties.class,
-            AppProperties.class
+            AppProperties.class,
+            AuthProperties.class
     })
     static class TestConfig {
     }
@@ -121,6 +123,33 @@ class ProductionProfileValidatorIntegrationTest {
                     assertThat(context).hasNotFailed();
                     ProductionProfileValidator validator = context.getBean(ProductionProfileValidator.class);
                     assertThat(validator.isProductionProfile()).isFalse();
+                });
+    }
+
+    @Test
+    @DisplayName("Context loads and logs warning without failing when require-email-verification is false in production")
+    void contextLoadsWhenEmailVerificationDisabledInProduction() {
+        contextRunner
+                .withPropertyValues(
+                        "spring.profiles.active=prod",
+                        "velorix.security.jwt.secret=" + VALID_SECRET,
+                        "spring.datasource.url=jdbc:postgresql://db.projectref.supabase.co:5432/postgres",
+                        "spring.datasource.username=postgres",
+                        "spring.datasource.password=ValidSecureProdPassword#2026",
+                        "spring.datasource.driver-class-name=org.postgresql.Driver",
+                        "velorix.app.frontend-base-url=https://velorixsentinel.netlify.app",
+                        "velorix.cors.allowed-origins=https://velorixsentinel.netlify.app",
+                        "velorix.storage.provider=s3",
+                        "velorix.storage.s3.bucket=velorix-captures-staging",
+                        "velorix.storage.s3.region=us-east-1",
+                        "spring.mail.host=smtp.resend.com",
+                        "spring.flyway.clean-disabled=true",
+                        "velorix.auth.require-email-verification=false"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    AuthProperties authProps = context.getBean(AuthProperties.class);
+                    assertThat(authProps.isEmailVerificationRequired()).isFalse();
                 });
     }
 }

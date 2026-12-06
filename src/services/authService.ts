@@ -9,6 +9,7 @@ import type {
   OAuthExchangeRequest,
   RefreshTokenRequest,
   RegisterRequest,
+  RegisterResponse,
   ResendVerificationRequest,
   ResetPasswordRequest,
   VerifyEmailRequest,
@@ -38,7 +39,7 @@ export const AUTH_ENDPOINTS = {
 export const authService = {
   /** POST /api/auth/register — submits account registration and dispatches a verification email. */
   register: (payload: RegisterRequest) =>
-    api.post<void, RegisterRequest>(AUTH_ENDPOINTS.register, payload),
+    api.post<RegisterResponse | null, RegisterRequest>(AUTH_ENDPOINTS.register, payload),
 
   /** POST /api/auth/login */
   login: (payload: LoginRequest) =>

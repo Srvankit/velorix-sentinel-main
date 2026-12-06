@@ -42,6 +42,10 @@ export interface RegisterRequest {
   confirmPassword: string;
 }
 
+export interface RegisterResponse {
+  emailVerificationRequired?: boolean;
+}
+
 export interface ForgotPasswordRequest {
   email: string;
 }

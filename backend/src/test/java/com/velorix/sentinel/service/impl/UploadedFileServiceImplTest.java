@@ -6,10 +6,12 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.StorageProperties;
 import com.velorix.sentinel.dto.file.UploadedFileResponse;
 import com.velorix.sentinel.entity.UploadedFile;
@@ -135,6 +137,37 @@ class UploadedFileServiceImplTest {
 
         verify(uploadValidationService, never()).validate(any());
         verify(fileStorageService, never()).store(anyString(), any(), anyLong());
+    }
+
+    @Test
+    @DisplayName("Unverified user can upload capture when requireEmailVerification is false")
+    void unverifiedUserUploadAllowedWhenVerificationOptional() throws Exception {
+        UploadedFileServiceImpl permissiveUploadService = new UploadedFileServiceImpl(
+                uploadedFileRepository,
+                uploadedFileMapper,
+                currentUserProvider,
+                uploadValidationService,
+                fileStorageService,
+                activityLogService,
+                userRepository,
+                storageProperties,
+                new AuthProperties(false));
+
+        when(currentUserProvider.requireUserId()).thenReturn(userId);
+        when(userRepository.findByIdForUpdate(userId)).thenReturn(Optional.of(unverifiedUser));
+        when(uploadValidationService.validate(any())).thenReturn("capture.pcap");
+        when(uploadedFileRepository.countByUserIdAndUploadStatusNot(userId, UploadStatus.DELETED)).thenReturn(0L);
+        when(uploadedFileRepository.sumBytesByUserIdAndUploadStatusNot(userId, UploadStatus.DELETED)).thenReturn(0L);
+        when(fileStorageService.store(anyString(), any(), anyLong())).thenReturn(
+                new com.velorix.sentinel.storage.StoredObject("captures/u/capture.pcap", 64L, "sha256"));
+        when(uploadedFileRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(uploadedFileMapper.toResponse(any())).thenReturn(mock(UploadedFileResponse.class));
+
+        MockMultipartFile file = new MockMultipartFile("file", "capture.pcap", "application/vnd.tcpdump.pcap", new byte[64]);
+        UploadedFileResponse response = permissiveUploadService.upload(file);
+
+        assertThat(response).isNotNull();
+        verify(fileStorageService).store(anyString(), any(), anyLong());
     }
 
     @Test

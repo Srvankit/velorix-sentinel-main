@@ -2,7 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { AuthContext, type AuthContextValue } from "@/context/auth-context";
 import { authService, configureApiClient } from "@/services";
-import type { AuthSession, LoginRequest, RegisterRequest, UserRole } from "@/types/auth";
+import type {
+  AuthSession,
+  LoginRequest,
+  RegisterRequest,
+  RegisterResponse,
+  UserRole,
+} from "@/types/auth";
 import {
   withCrossTabLock,
   CrossTabLockTimeoutError,
@@ -144,9 +150,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [persistSession],
   );
 
-  const register = useCallback(async (payload: RegisterRequest) => {
-    await authService.register(payload);
-  }, []);
+  const register = useCallback(
+    async (payload: RegisterRequest): Promise<RegisterResponse | null> => {
+      return (await authService.register(payload)) ?? null;
+    },
+    [],
+  );
 
   const logout = useCallback(async () => {
     const current = sessionRef.current;
