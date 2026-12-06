@@ -14,11 +14,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts";
 import { toApiError } from "@/services";
 import type { ApiError } from "@/types/api";
-import { APP_NAME, ROUTES } from "@/utils/constants";
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, ROUTES } from "@/utils/constants";
 import { loginSchema, type LoginFormValues } from "@/utils/validation";
 
 const TITLE = `Sign in — ${APP_NAME}`;
-const DESCRIPTION = `Sign in to the ${APP_NAME} console to inspect traffic and review AI threat intelligence.`;
+const DESCRIPTION = `Sign in to ${APP_NAME}. ${APP_DESCRIPTION}`;
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -73,7 +73,7 @@ function LoginPage() {
   return (
     <AuthLayout
       title="Sign in to your console"
-      subtitle="Access live packet inspection and AI-assisted investigations."
+      subtitle={`${APP_TAGLINE} ${APP_DESCRIPTION}`}
       footer={
         <>
           Don&apos;t have an account?{" "}

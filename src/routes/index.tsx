@@ -15,9 +15,10 @@ import {
   Workflow,
 } from "@/components/landing";
 
-const TITLE = "Velorix Sentinel — AI Deep Packet Inspection & Threat Detection";
-const DESCRIPTION =
-  "Velorix Sentinel by Velorix Technologies inspects every packet, detects network threats in real time and turns raw traffic into analyst-ready intelligence.";
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@/utils/constants";
+
+const TITLE = `${APP_NAME} — ${APP_TAGLINE}`;
+const DESCRIPTION = APP_DESCRIPTION;
 
 export const Route = createFileRoute("/")({
   head: () => ({

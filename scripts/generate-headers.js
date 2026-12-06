@@ -46,7 +46,8 @@ export function buildContentSecurityPolicy(backendOrigin) {
 }
 
 /**
- * Builds the complete Netlify _headers file content for all routes (/*).
+ * Builds the complete Netlify _headers file content for all routes (/*)
+ * plus long-lived cache rules for static brand artwork and web icons.
  */
 export function buildHeadersFileContent(backendOrigin) {
   const csp = buildContentSecurityPolicy(backendOrigin);
@@ -57,7 +58,38 @@ export function buildHeadersFileContent(backendOrigin) {
     "  Referrer-Policy: strict-origin-when-cross-origin\n" +
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n" +
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n" +
-    `  Content-Security-Policy: ${csp}\n`
+    `  Content-Security-Policy: ${csp}\n` +
+    "\n" +
+    "/brand/*\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/favicon.ico\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/favicon.svg\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/favicon-16x16.png\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/favicon-32x32.png\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/apple-touch-icon.png\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/icon-192.png\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/icon-512.png\n" +
+    "  Cache-Control: public, max-age=31536000, immutable\n" +
+    "\n" +
+    "/og-image.png\n" +
+    "  Cache-Control: public, max-age=604800\n" +
+    "\n" +
+    "/site.webmanifest\n" +
+    "  Content-Type: application/manifest+json; charset=utf-8\n" +
+    "  Cache-Control: public, max-age=86400\n"
   );
 }
 

@@ -193,5 +193,34 @@ describe("Frontend Netlify Security Headers & CSP (Task 5.4, H8)", () => {
         `connect-src 'self' ${PRODUCTION_BACKEND_ORIGIN} https://*.supabase.co;`,
       );
     });
+
+    test("generated headers and netlify.toml consistently define long-lived cache headers for /brand/* and web icons", async () => {
+      const { buildHeadersFileContent, PRODUCTION_BACKEND_ORIGIN } =
+        await import("../../scripts/generate-headers.js");
+      const generated = buildHeadersFileContent(PRODUCTION_BACKEND_ORIGIN);
+
+      const cachedPaths = [
+        "/brand/*",
+        "/favicon.ico",
+        "/favicon.svg",
+        "/favicon-16x16.png",
+        "/favicon-32x32.png",
+        "/apple-touch-icon.png",
+        "/icon-192.png",
+        "/icon-512.png",
+        "/og-image.png",
+        "/site.webmanifest",
+      ];
+
+      for (const assetPath of cachedPaths) {
+        expect(generated).toContain(`${assetPath}\n`);
+        expect(headersContent).toContain(`${assetPath}`);
+        expect(tomlContent).toContain(`for = "${assetPath}"`);
+      }
+
+      expect(generated).toContain("Cache-Control: public, max-age=31536000, immutable");
+      expect(headersContent).toContain("Cache-Control: public, max-age=31536000, immutable");
+      expect(tomlContent).toContain('Cache-Control = "public, max-age=31536000, immutable"');
+    });
   });
 });

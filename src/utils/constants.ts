@@ -2,15 +2,16 @@
 
 export const COMPANY_NAME = "Velorix Technologies";
 export const APP_NAME = "Velorix Sentinel";
-export const APP_TAGLINE = "AI-powered deep packet inspection & network threat detection";
+export const APP_TAGLINE = "Know what's hiding in your packets.";
 export const APP_DESCRIPTION =
-  "Velorix Sentinel inspects every packet, detects network threats in real time and turns raw traffic into analyst-ready intelligence.";
+  "Upload a PCAP or PCAPNG capture and get automated threat detection and a clear risk verdict.";
 
 /**
  * API configuration lives in a single module (`@/utils/apiConfig`) that resolves
  * and validates `VITE_API_BASE_URL`. Re-exported here for convenience.
  */
 export { API_BASE_URL, API_TIMEOUT_MS, apiConfig, getApiRootUrl } from "./apiConfig";
+export { DEFAULT_SITE_URL, resolveSiteUrl, buildOgImageUrl } from "./siteConfig";
 
 export const ROUTES = {
   home: "/",

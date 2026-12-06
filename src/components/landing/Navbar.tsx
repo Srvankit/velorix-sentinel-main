@@ -37,9 +37,9 @@ export function Navbar() {
           : "border-b border-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-6">
-        <Link to="/" aria-label="Velorix Sentinel home">
-          <Logo />
+      <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
+        <Link to="/" aria-label="Velorix Sentinel home" className="focus-ring min-w-0 rounded-xl">
+          <Logo size="sm" />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

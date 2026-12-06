@@ -85,7 +85,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const sidebar = (compact: boolean) => (
     <nav aria-label="Main" className="flex h-full flex-col gap-6 p-4">
       <div className={cn("flex items-center", compact ? "justify-center" : "justify-between")}>
-        {compact ? <Logo showWordmark={false} /> : <Logo className="px-2 py-1" />}
+        {compact ? (
+          <Logo variant="icon" size="sm" />
+        ) : (
+          <Logo variant="lockup" size="sm" className="px-2 py-1" />
+        )}
       </div>
 
       <div className="flex-1 space-y-6 overflow-y-auto">
@@ -210,6 +214,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           >
             <Menu className="size-4" />
           </Button>
+
+          <Link
+            to="/dashboard"
+            aria-label="Velorix Sentinel dashboard"
+            className="focus-ring shrink-0 rounded-lg lg:hidden"
+          >
+            <Logo variant="icon" size="sm" />
+          </Link>
 
           <Button
             variant="ghost"

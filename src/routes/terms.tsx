@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, FileCheck, Scale, ShieldAlert, Cpu, AlertCircle, Mail } from "lucide-react";
 
+import { Logo } from "@/components/common";
 import { Footer, Navbar } from "@/components/landing";
 import { Button } from "@/components/ui/button";
 import { APP_NAME, COMPANY_NAME, ROUTES } from "@/utils/constants";
@@ -48,7 +49,8 @@ function TermsPage() {
 
           <div className="space-y-4 border-b border-border pb-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              <Scale className="size-3.5" /> Legal Terms & Agreements
+              <Logo variant="icon" size="xs" decorative />
+              <Scale className="size-3.5" aria-hidden="true" /> Legal Terms & Agreements
             </div>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               Terms of Service

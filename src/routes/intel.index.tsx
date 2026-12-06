@@ -172,7 +172,7 @@ function IntelOverviewPage() {
         </IntelCard>
 
         <IntelCard title="Threat Feed" description="Streaming adversary events." icon={Rss}>
-          <AwaitingFeed detail="No live telemetry connected. Events appear here in real time once a feed is attached." />
+          <AwaitingFeed detail="No live telemetry connected. Events appear here automatically once a feed is attached." />
         </IntelCard>
 
         <IntelCard

@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AlertCircle, ArrowLeft, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Spinner } from "@/components/common";
+import { Logo, Spinner } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { describeError, type DescribedError } from "@/lib/errors";
@@ -72,6 +72,9 @@ function OAuthCallbackPage() {
     return (
       <div className="flex min-h-screen items-center justify-center p-4 bg-background">
         <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-8 text-center shadow-lg">
+          <div className="flex justify-center">
+            <Logo size="sm" />
+          </div>
           <span className="inline-grid size-12 place-items-center rounded-xl bg-destructive/15 text-destructive">
             <AlertCircle className="size-6" aria-hidden="true" />
           </span>
@@ -103,7 +106,8 @@ function OAuthCallbackPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+      <Logo variant="icon" size="md" />
       <Spinner className="size-6" />
     </div>
   );
