@@ -12,7 +12,7 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: "The flagship product",
-    body: `${APP_NAME} is our cybersecurity platform: deep packet inspection paired with AI-assisted investigation.`,
+    body: `${APP_NAME} is our cybersecurity platform: offline PCAP and PCAPNG deep packet inspection paired with a deterministic threat detection engine.`,
   },
   {
     icon: Compass,

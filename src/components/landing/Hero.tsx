@@ -25,8 +25,7 @@ export function Hero() {
           </span>
 
           <h1 className="text-4xl font-semibold leading-[1.08] text-balance sm:text-5xl xl:text-6xl">
-            Protect Your Network with{" "}
-            <span className="text-gradient-brand">AI-Powered Threat Intelligence</span>
+            Know What&apos;s <span className="text-gradient-brand">Hiding in Your Packets</span>
           </h1>
 
           <p className="max-w-xl text-lg text-muted-foreground text-pretty">

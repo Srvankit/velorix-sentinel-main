@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Shield, Lock, FileText, Database, Trash2, Mail } from "lucide-react";
 
+import { Logo } from "@/components/common";
 import { Footer, Navbar } from "@/components/landing";
 import { Button } from "@/components/ui/button";
 import { APP_NAME, COMPANY_NAME, ROUTES } from "@/utils/constants";
@@ -48,7 +49,8 @@ function PrivacyPage() {
 
           <div className="space-y-4 border-b border-border pb-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              <Shield className="size-3.5" /> Data Protection & Privacy
+              <Logo variant="icon" size="xs" decorative />
+              <Shield className="size-3.5" aria-hidden="true" /> Data Protection & Privacy
             </div>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               Privacy Policy

@@ -14,11 +14,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts";
 import { toApiError } from "@/services";
 import type { ApiError } from "@/types/api";
-import { APP_NAME, ROUTES } from "@/utils/constants";
+import { APP_DESCRIPTION, APP_NAME, ROUTES } from "@/utils/constants";
 import { registerSchema, type RegisterFormValues } from "@/utils/validation";
 
 const TITLE = `Create an account — ${APP_NAME}`;
-const DESCRIPTION = `Create a ${APP_NAME} account to start inspecting network traffic with AI-assisted threat detection.`;
+const DESCRIPTION = `Create a ${APP_NAME} account. ${APP_DESCRIPTION}`;
 
 export const Route = createFileRoute("/register")({
   head: () => ({

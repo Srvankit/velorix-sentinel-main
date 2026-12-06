@@ -3,6 +3,7 @@ import { AlertTriangle, Mail, RotateCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { getFeedbackEmail } from "@/utils/feedback";
+import { Logo } from "./Logo";
 
 interface Props {
   children: ReactNode;
@@ -61,6 +62,7 @@ export class ErrorBoundary extends Component<Props, State> {
         role="alert"
         className="flex flex-col items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-6 py-10 text-center"
       >
+        <Logo variant="lockup" size="sm" className="mb-1" />
         <span className="grid size-11 place-items-center rounded-xl bg-destructive/15 text-destructive">
           <AlertTriangle className="size-5" aria-hidden="true" />
         </span>

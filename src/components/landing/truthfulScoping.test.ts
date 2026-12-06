@@ -129,4 +129,54 @@ describe("Truthful Marketing Claims & Legal Links (Task 5.1)", () => {
       expect(content).toContain("legal@example.com");
     });
   });
+
+  describe("Brand Tagline & Offline PCAP Truthfulness Guardrails", () => {
+    const loginContent = fs.readFileSync(path.join(routesDir, "login.tsx"), "utf-8");
+    const indexContent = fs.readFileSync(path.join(routesDir, "index.tsx"), "utf-8");
+    const aboutContent = fs.readFileSync(path.join(landingDir, "About.tsx"), "utf-8");
+    const intelIndexContent = fs.readFileSync(path.join(routesDir, "intel.index.tsx"), "utf-8");
+    const constantsContent = fs.readFileSync(
+      path.resolve(__dirname, "../../utils/constants.ts"),
+      "utf-8",
+    );
+
+    const forbiddenPhrases = [
+      "live packet",
+      "ai-assisted",
+      "real-time",
+      "real time",
+      "live traffic",
+    ];
+
+    test("constants.ts defines the truthful tagline and supporting line", () => {
+      expect(constantsContent).toContain("Know what's hiding in your packets.");
+      expect(constantsContent).toContain(
+        "Upload a PCAP or PCAPNG capture and get automated threat detection and a clear risk verdict.",
+      );
+    });
+
+    test("active product pages and landing sections contain no forbidden live/AI-assisted claims", () => {
+      const inspectedFiles = [
+        { name: "constants.ts", content: constantsContent },
+        { name: "routes/index.tsx", content: indexContent },
+        { name: "routes/login.tsx", content: loginContent },
+        { name: "routes/register.tsx", content: registerContent },
+        { name: "routes/intel.index.tsx", content: intelIndexContent },
+        { name: "landing/Hero.tsx", content: heroContent },
+        { name: "landing/Features.tsx", content: featuresContent },
+        { name: "landing/Faq.tsx", content: faqContent },
+        { name: "landing/Pricing.tsx", content: pricingContent },
+        { name: "landing/Workflow.tsx", content: workflowContent },
+        { name: "landing/About.tsx", content: aboutContent },
+        { name: "landing/Footer.tsx", content: footerContent },
+      ];
+
+      for (const file of inspectedFiles) {
+        const lower = file.content.toLowerCase();
+        for (const phrase of forbiddenPhrases) {
+          expect(lower.includes(phrase), `${file.name} must not contain "${phrase}"`).toBe(false);
+        }
+      }
+    });
+  });
 });

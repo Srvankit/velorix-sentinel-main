@@ -259,6 +259,7 @@ In **Site configuration** $\rightarrow$ **Environment variables**, set:
 | Variable | Value | Description |
 | :--- | :--- | :--- |
 | `VITE_API_BASE_URL` | `https://velorix-sentinel-backend-staging.onrender.com/api/v1` | Versioned API base URL of staging backend (`/api/v1`) |
+| `VITE_SITE_URL` | `https://velorix-sentinel-staging.netlify.app` | Canonical public HTTPS origin for `og:image` metadata |
 
 ### 6.3 CSP and Custom Headers Generation
 

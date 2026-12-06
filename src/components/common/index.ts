@@ -1,4 +1,5 @@
 export { Logo } from "./Logo";
+export type { LogoProps, LogoSize, LogoTone, LogoVariant } from "./Logo";
 export { Spinner, PageLoader } from "./Spinner";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
