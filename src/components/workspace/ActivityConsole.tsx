@@ -11,8 +11,8 @@ import type { ConsoleChannel, ConsoleLevel, ConsoleLogEntry } from "@/types/soc"
 const CHANNELS: (ConsoleChannel | "ALL")[] = ["ALL", "SYSTEM", "AUDIT", "SECURITY", "PACKET"];
 
 const LEVEL_TONE: Record<ConsoleLevel, string> = {
-  INFO: "text-sky-400",
-  WARN: "text-amber-400",
+  INFO: "text-info",
+  WARN: "text-warning",
   ERROR: "text-primary",
   DEBUG: "text-muted-foreground",
 };

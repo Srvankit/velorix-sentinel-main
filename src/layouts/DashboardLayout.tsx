@@ -10,11 +10,12 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/common";
 import { GlobalSearch } from "@/components/soc/GlobalSearch";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/useTheme";
 import { useAuth } from "@/hooks/useAuth";
 import { useDashboardSummary } from "@/hooks/useDashboard";
 import { cn } from "@/lib/utils";
@@ -48,25 +49,18 @@ function QueueStatus() {
   );
 }
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(true);
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("velorix.theme");
-    if (stored) setDark(stored === "dark");
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    window.localStorage.setItem("velorix.theme", dark ? "dark" : "light");
-  }, [dark]);
+export function ThemeToggle() {
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
 
   return (
     <Button
+      type="button"
       variant="ghost"
       size="icon"
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={() => setDark((value) => !value)}
+      aria-pressed={dark}
+      onClick={toggleTheme}
     >
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>

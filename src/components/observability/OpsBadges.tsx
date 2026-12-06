@@ -6,12 +6,12 @@ import type { HealthState, LogSeverity, PipelineState } from "@/types/observabil
 
 const HEALTH_TONE: Record<HealthState, { tone: string; icon: LucideIcon; label: string }> = {
   OPERATIONAL: {
-    tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    tone: "border-success/30 bg-success/10 text-success",
     icon: CheckCircle2,
     label: "Operational",
   },
   DEGRADED: {
-    tone: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+    tone: "border-warning/30 bg-warning/10 text-warning",
     icon: TriangleAlert,
     label: "Degraded",
   },
@@ -21,7 +21,7 @@ const HEALTH_TONE: Record<HealthState, { tone: string; icon: LucideIcon; label: 
     label: "Outage",
   },
   MAINTENANCE: {
-    tone: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+    tone: "border-info/30 bg-info/10 text-info",
     icon: Wrench,
     label: "Under Maintenance",
   },
@@ -50,9 +50,9 @@ export function HealthBadge({ state, className }: { state: HealthState; classNam
 
 const SEVERITY_TONE: Record<LogSeverity, string> = {
   TRACE: "border-border bg-muted/30 text-muted-foreground",
-  DEBUG: "border-slate-500/30 bg-slate-500/10 text-slate-300",
-  INFO: "border-sky-500/30 bg-sky-500/10 text-sky-400",
-  WARN: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  DEBUG: "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300",
+  INFO: "border-info/30 bg-info/10 text-info",
+  WARN: "border-warning/30 bg-warning/10 text-warning",
   ERROR: "border-primary/40 bg-primary/10 text-primary",
   FATAL: "border-primary/60 bg-primary/20 text-primary",
 };
@@ -71,9 +71,9 @@ export function SeverityTag({ severity }: { severity: LogSeverity }) {
 }
 
 const PIPELINE_TONE: Record<PipelineState, { tone: string; label: string }> = {
-  PASSING: { tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400", label: "Passing" },
+  PASSING: { tone: "border-success/30 bg-success/10 text-success", label: "Passing" },
   FAILING: { tone: "border-primary/40 bg-primary/10 text-primary", label: "Failing" },
-  RUNNING: { tone: "border-sky-500/30 bg-sky-500/10 text-sky-400", label: "Running" },
+  RUNNING: { tone: "border-info/30 bg-info/10 text-info", label: "Running" },
   NOT_CONFIGURED: {
     tone: "border-border bg-muted/30 text-muted-foreground",
     label: "Not Configured",

@@ -76,9 +76,9 @@ export function AnalysisOverviewPanel({
           role="status"
           aria-live="polite"
           data-testid="truncated-capture-warning"
-          className="flex items-center gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+          className="flex items-center gap-3 rounded-lg border border-warning/30 bg-warning/10 p-4 text-sm text-warning"
         >
-          <AlertTriangle className="size-5 shrink-0 text-amber-400" aria-hidden="true" />
+          <AlertTriangle className="size-5 shrink-0 text-warning" aria-hidden="true" />
           <span>
             Capture truncated: analysis used all valid frames available before the file ended.
           </span>

@@ -15,7 +15,7 @@ const MESSAGE_TONE: Record<LogSeverity, string> = {
   TRACE: "text-muted-foreground",
   DEBUG: "text-muted-foreground",
   INFO: "text-foreground/90",
-  WARN: "text-amber-300",
+  WARN: "text-warning",
   ERROR: "text-primary",
   FATAL: "text-primary",
 };
@@ -107,7 +107,7 @@ export function LogConsole({
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border/70 bg-[oklch(0.16_0.01_260)]/60 backdrop-blur-xl">
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface/85 backdrop-blur-xl">
         <div className="flex items-center justify-between border-b border-border/60 px-3 py-2">
           <span className="font-mono text-[11px] text-muted-foreground">
             velorix@sentinel:~$ tail -f {channelLabel.toLowerCase().replace(/\s+/g, "-")}.log
@@ -136,7 +136,7 @@ export function LogConsole({
                   </span>
                   <SeverityTag severity={entry.severity} />
                   <span className={cn("break-words", MESSAGE_TONE[entry.severity])}>
-                    <span className="text-sky-400">{entry.logger}</span>{" "}
+                    <span className="text-info">{entry.logger}</span>{" "}
                     <span className="text-muted-foreground">—</span> {entry.message}
                     {entry.traceId && (
                       <span className="ml-2 text-muted-foreground">trace={entry.traceId}</span>

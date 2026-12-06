@@ -103,7 +103,7 @@ function IncidentDetailPage() {
               onClick={() => toggleStar(incidentId)}
               aria-pressed={starred}
             >
-              <Star className={cn("size-4", starred && "fill-amber-400 text-amber-400")} />
+              <Star className={cn("size-4", starred && "fill-amber-400 text-warning")} />
               {starred ? "Starred" : "Star"}
             </Button>
             <Button

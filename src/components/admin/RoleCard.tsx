@@ -6,15 +6,15 @@ import type { RoleDefinition } from "@/types/admin";
 
 const LEVEL_TONE: Record<RoleDefinition["privilegeLevel"], string> = {
   CRITICAL: "border-primary/40 bg-primary/10 text-primary",
-  HIGH: "border-amber-500/30 bg-amber-500/10 text-amber-400",
-  MEDIUM: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+  HIGH: "border-warning/30 bg-warning/10 text-warning",
+  MEDIUM: "border-info/30 bg-info/10 text-info",
   LOW: "border-border bg-muted/40 text-muted-foreground",
 };
 
 const EFFECT_TONE = {
-  ALLOW: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+  ALLOW: "border-success/30 bg-success/10 text-success",
   DENY: "border-primary/40 bg-primary/10 text-primary",
-  CONDITIONAL: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  CONDITIONAL: "border-warning/30 bg-warning/10 text-warning",
 } as const;
 
 interface RoleCardProps {

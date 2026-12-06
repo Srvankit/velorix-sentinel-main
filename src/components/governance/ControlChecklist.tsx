@@ -6,8 +6,8 @@ import type { ControlAssessment, ControlState } from "@/types/governance";
 
 const STATE_META: Record<ControlState, { label: string; icon: typeof CircleDashed; tone: string }> =
   {
-    MET: { label: "Met", icon: CircleCheck, tone: "text-emerald-400" },
-    PARTIAL: { label: "Partial", icon: CircleAlert, tone: "text-amber-400" },
+    MET: { label: "Met", icon: CircleCheck, tone: "text-success" },
+    PARTIAL: { label: "Partial", icon: CircleAlert, tone: "text-warning" },
     GAP: { label: "Gap", icon: CircleSlash, tone: "text-primary" },
     NOT_ASSESSED: { label: "Not assessed", icon: CircleDashed, tone: "text-muted-foreground" },
   };

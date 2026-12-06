@@ -31,10 +31,10 @@ export const Route = createFileRoute("/admin/users")({
 });
 
 const MFA_TONE: Record<MfaStatus, string> = {
-  ENFORCED: "text-emerald-400",
-  ENABLED: "text-sky-400",
+  ENFORCED: "text-success",
+  ENABLED: "text-info",
   NOT_ENROLLED: "text-primary",
-  EXEMPT: "text-amber-400",
+  EXEMPT: "text-warning",
   UNKNOWN: "text-muted-foreground",
 };
 

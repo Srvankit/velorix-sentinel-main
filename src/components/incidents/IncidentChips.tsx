@@ -9,28 +9,28 @@ import type {
 
 const SEVERITY_TONE: Record<IncidentSeverity, string> = {
   CRITICAL: "border-primary/50 bg-primary/15 text-primary",
-  HIGH: "border-orange-500/40 bg-orange-500/10 text-orange-400",
-  MEDIUM: "border-amber-500/40 bg-amber-500/10 text-amber-400",
-  LOW: "border-sky-500/40 bg-sky-500/10 text-sky-400",
+  HIGH: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  MEDIUM: "border-warning/40 bg-warning/10 text-warning",
+  LOW: "border-info/40 bg-info/10 text-info",
   INFORMATIONAL: "border-border bg-muted/40 text-muted-foreground",
 };
 
 const STATUS_TONE: Record<IncidentStatus, string> = {
   NEW: "border-primary/40 bg-primary/10 text-primary",
-  TRIAGED: "border-sky-500/40 bg-sky-500/10 text-sky-400",
-  INVESTIGATING: "border-amber-500/40 bg-amber-500/10 text-amber-400",
-  CONTAINED: "border-violet-500/40 bg-violet-500/10 text-violet-300",
-  ERADICATED: "border-teal-500/40 bg-teal-500/10 text-teal-300",
-  RECOVERED: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
-  RESOLVED: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
+  TRIAGED: "border-info/40 bg-info/10 text-info",
+  INVESTIGATING: "border-warning/40 bg-warning/10 text-warning",
+  CONTAINED: "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  ERADICATED: "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300",
+  RECOVERED: "border-success/40 bg-success/10 text-success",
+  RESOLVED: "border-success/40 bg-success/10 text-success",
   CLOSED: "border-border bg-muted/40 text-muted-foreground",
   FALSE_POSITIVE: "border-border bg-muted/40 text-muted-foreground",
 };
 
 const PRIORITY_TONE: Record<IncidentPriority, string> = {
   P1: "border-primary/50 bg-primary/15 text-primary",
-  P2: "border-orange-500/40 bg-orange-500/10 text-orange-400",
-  P3: "border-amber-500/40 bg-amber-500/10 text-amber-400",
+  P2: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  P3: "border-warning/40 bg-warning/10 text-warning",
   P4: "border-border bg-muted/40 text-muted-foreground",
 };
 

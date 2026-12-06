@@ -10,32 +10,32 @@ import type {
 
 const SEVERITY: Record<AlertSeverity, string> = {
   CRITICAL: "border-primary/50 bg-primary/15 text-primary",
-  HIGH: "border-orange-500/40 bg-orange-500/10 text-orange-400",
-  MEDIUM: "border-amber-500/40 bg-amber-500/10 text-amber-400",
-  LOW: "border-sky-500/40 bg-sky-500/10 text-sky-400",
+  HIGH: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  MEDIUM: "border-warning/40 bg-warning/10 text-warning",
+  LOW: "border-info/40 bg-info/10 text-info",
   INFORMATIONAL: "border-border bg-muted/50 text-muted-foreground",
 };
 
 const STATUS: Record<AlertStatus, string> = {
   NEW: "border-primary/40 bg-primary/10 text-primary",
-  TRIAGED: "border-sky-500/40 bg-sky-500/10 text-sky-400",
-  IN_PROGRESS: "border-amber-500/40 bg-amber-500/10 text-amber-400",
-  ESCALATED: "border-orange-500/40 bg-orange-500/10 text-orange-400",
+  TRIAGED: "border-info/40 bg-info/10 text-info",
+  IN_PROGRESS: "border-warning/40 bg-warning/10 text-warning",
+  ESCALATED: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
   SUPPRESSED: "border-border bg-muted/50 text-muted-foreground",
-  CLOSED: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
+  CLOSED: "border-success/40 bg-success/10 text-success",
   FALSE_POSITIVE: "border-border bg-muted/50 text-muted-foreground",
 };
 
 const PRIORITY: Record<AlertPriority, string> = {
   P1: "border-primary/50 bg-primary/15 text-primary",
-  P2: "border-orange-500/40 bg-orange-500/10 text-orange-400",
-  P3: "border-amber-500/40 bg-amber-500/10 text-amber-400",
+  P2: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  P3: "border-warning/40 bg-warning/10 text-warning",
   P4: "border-border bg-muted/50 text-muted-foreground",
 };
 
 const COMPONENT_STATE: Record<ComponentState, { className: string; label: string }> = {
-  OPERATIONAL: { className: "text-emerald-400", label: "Operational" },
-  DEGRADED: { className: "text-amber-400", label: "Degraded" },
+  OPERATIONAL: { className: "text-success", label: "Operational" },
+  DEGRADED: { className: "text-warning", label: "Degraded" },
   OFFLINE: { className: "text-primary", label: "Offline" },
   UNKNOWN: { className: "text-muted-foreground", label: "Unknown" },
 };
@@ -89,9 +89,9 @@ export function RiskScore({ score }: { score: number | null }) {
     score >= 80
       ? "text-primary"
       : score >= 60
-        ? "text-orange-400"
+        ? "text-orange-700 dark:text-orange-400"
         : score >= 40
-          ? "text-amber-400"
-          : "text-emerald-400";
+          ? "text-warning"
+          : "text-success";
   return <span className={cn("font-mono text-xs font-semibold", tone)}>{score}</span>;
 }

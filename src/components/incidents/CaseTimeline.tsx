@@ -15,22 +15,25 @@ import type { IncidentEvent, IncidentEventKind } from "@/types/incident";
 
 const KIND_META: Record<IncidentEventKind, { icon: LucideIcon; tone: string }> = {
   CASE_CREATED: { icon: ShieldPlus, tone: "border-primary/40 bg-primary/10 text-primary" },
-  ANALYST_ASSIGNED: { icon: UserPlus, tone: "border-sky-500/40 bg-sky-500/10 text-sky-400" },
-  STATUS_CHANGED: { icon: Workflow, tone: "border-amber-500/40 bg-amber-500/10 text-amber-400" },
-  SEVERITY_CHANGED: { icon: Zap, tone: "border-orange-500/40 bg-orange-500/10 text-orange-400" },
+  ANALYST_ASSIGNED: { icon: UserPlus, tone: "border-info/40 bg-info/10 text-info" },
+  STATUS_CHANGED: { icon: Workflow, tone: "border-warning/40 bg-warning/10 text-warning" },
+  SEVERITY_CHANGED: {
+    icon: Zap,
+    tone: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  },
   EVIDENCE_ADDED: {
     icon: FileSearch,
-    tone: "border-violet-500/40 bg-violet-500/10 text-violet-300",
+    tone: "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300",
   },
   COMMENT_ADDED: { icon: MessageSquare, tone: "border-border bg-muted/40 text-muted-foreground" },
   PLAYBOOK_EXECUTED: {
     icon: FlaskConical,
-    tone: "border-teal-500/40 bg-teal-500/10 text-teal-300",
+    tone: "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300",
   },
   CONTAINMENT_ACTION: { icon: Zap, tone: "border-primary/40 bg-primary/10 text-primary" },
   RESOLUTION: {
     icon: CheckCircle2,
-    tone: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
+    tone: "border-success/40 bg-success/10 text-success",
   },
 };
 

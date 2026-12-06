@@ -24,9 +24,9 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
 };
 
 const KIND_TONE: Record<NotificationKind, string> = {
-  MENTION: "text-sky-400",
-  ASSIGNMENT: "text-emerald-400",
-  WARNING: "text-amber-400",
+  MENTION: "text-info",
+  ASSIGNMENT: "text-success",
+  WARNING: "text-warning",
   SYSTEM: "text-muted-foreground",
 };
 

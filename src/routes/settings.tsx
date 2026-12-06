@@ -10,12 +10,13 @@ import {
   Palette,
   UserRound,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { ProtectedRoute } from "@/components/auth";
 import { PageHeader, StatusBadge } from "@/components/common";
 import { UserProfilePanel } from "@/components/soc";
+import { useTheme } from "@/hooks/useTheme";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -112,33 +113,24 @@ function ComingSoon({ note }: { note: string }) {
 }
 
 function AppearanceSettings() {
-  const [dark, setDark] = useState(true);
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("velorix.theme");
-    if (stored) setDark(stored === "dark");
-  }, []);
-
-  const apply = (next: boolean) => {
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    window.localStorage.setItem("velorix.theme", next ? "dark" : "light");
-  };
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
 
   return (
     <Panel title="Appearance" description="Theme and interface density for this browser.">
       <div className="grid gap-3 sm:grid-cols-2">
         {[
-          { label: "Dark (SOC default)", value: true },
-          { label: "Light", value: false },
+          { label: "Dark (SOC console)", value: "dark" as const },
+          { label: "Light", value: "light" as const },
         ].map((option) => (
           <button
             key={option.label}
             type="button"
-            onClick={() => apply(option.value)}
+            aria-pressed={resolvedTheme === option.value}
+            onClick={() => setTheme(option.value)}
             className={cn(
               "focus-ring rounded-xl border p-4 text-left transition-all hover:-translate-y-0.5",
-              dark === option.value
+              (option.value === "dark") === dark
                 ? "border-primary/50 bg-primary/5"
                 : "border-border bg-surface/40",
             )}
@@ -147,8 +139,10 @@ function AppearanceSettings() {
             <span className="mt-3 flex gap-1.5">
               <span
                 className={cn(
-                  "h-8 flex-1 rounded",
-                  option.value ? "bg-background" : "bg-foreground/90",
+                  "h-8 flex-1 rounded border border-border/70",
+                  option.value === "dark"
+                    ? "bg-[oklch(0.155_0.018_264)]"
+                    : "bg-[oklch(0.985_0.004_250)]",
                 )}
               />
               <span className="h-8 w-6 rounded bg-primary" />

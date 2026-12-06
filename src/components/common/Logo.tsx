@@ -1,3 +1,4 @@
+import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/utils/constants";
 
@@ -33,13 +34,16 @@ export function Logo({
   variant,
   showWordmark = true,
   size = "md",
-  tone = "dark",
+  tone,
   decorative = false,
   label = APP_NAME,
 }: LogoProps) {
+  const { resolvedTheme } = useTheme();
+  const effectiveTone: LogoTone = tone ?? resolvedTheme;
   const effectiveVariant: LogoVariant = variant ?? (showWordmark === false ? "icon" : "lockup");
   const scale = sizeMap[size];
-  const iconSrc = tone === "light" ? "/brand/vs-icon-dark-on-light.png" : "/brand/vs-icon.svg";
+  const iconSrc =
+    effectiveTone === "light" ? "/brand/vs-icon-dark-on-light.png" : "/brand/vs-icon.svg";
 
   return (
     <span
@@ -59,11 +63,11 @@ export function Logo({
           className={cn(
             "min-w-0 truncate font-display font-bold tracking-tight uppercase",
             scale.text,
-            tone === "light" ? "text-[#12151A]" : "text-[#F4F3EE]",
+            effectiveTone === "light" ? "text-[#12151A]" : "text-[#F4F3EE]",
           )}
         >
           Velorix{" "}
-          <span className={tone === "light" ? "text-[#C71631]" : "text-primary-bright"}>
+          <span className={effectiveTone === "light" ? "text-[#C71631]" : "text-primary-bright"}>
             Sentinel
           </span>
         </span>
