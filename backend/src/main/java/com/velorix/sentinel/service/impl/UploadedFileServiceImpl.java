@@ -1,6 +1,7 @@
 package com.velorix.sentinel.service.impl;
 
 import com.velorix.sentinel.common.PageResponse;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.StorageProperties;
 import com.velorix.sentinel.dto.common.PageRequestParams;
 import com.velorix.sentinel.dto.file.UploadedFileFilter;
@@ -29,6 +30,7 @@ import java.io.InputStream;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,6 +58,7 @@ public class UploadedFileServiceImpl implements UploadedFileService {
     private final ActivityLogService activityLogService;
     private final UserRepository userRepository;
     private final StorageProperties storageProperties;
+    private final AuthProperties authProperties;
 
     public UploadedFileServiceImpl(
             UploadedFileRepository uploadedFileRepository,
@@ -66,6 +69,29 @@ public class UploadedFileServiceImpl implements UploadedFileService {
             ActivityLogService activityLogService,
             UserRepository userRepository,
             StorageProperties storageProperties) {
+        this(
+                uploadedFileRepository,
+                uploadedFileMapper,
+                currentUserProvider,
+                uploadValidationService,
+                fileStorageService,
+                activityLogService,
+                userRepository,
+                storageProperties,
+                new AuthProperties(true));
+    }
+
+    @Autowired
+    public UploadedFileServiceImpl(
+            UploadedFileRepository uploadedFileRepository,
+            UploadedFileMapper uploadedFileMapper,
+            CurrentUserProvider currentUserProvider,
+            UploadValidationService uploadValidationService,
+            FileStorageService fileStorageService,
+            ActivityLogService activityLogService,
+            UserRepository userRepository,
+            StorageProperties storageProperties,
+            AuthProperties authProperties) {
         this.uploadedFileRepository = uploadedFileRepository;
         this.uploadedFileMapper = uploadedFileMapper;
         this.currentUserProvider = currentUserProvider;
@@ -74,6 +100,7 @@ public class UploadedFileServiceImpl implements UploadedFileService {
         this.activityLogService = activityLogService;
         this.userRepository = userRepository;
         this.storageProperties = storageProperties;
+        this.authProperties = authProperties != null ? authProperties : new AuthProperties(true);
     }
 
     @Override
@@ -84,7 +111,7 @@ public class UploadedFileServiceImpl implements UploadedFileService {
                 .filter(User::isActive)
                 .orElseThrow(() -> new UnauthorizedException("Your account is no longer active"));
 
-        if (!owner.isVerified()) {
+        if (authProperties.isEmailVerificationRequired() && !owner.isVerified()) {
             log.warn("Upload rejected for user {}: email not verified", owner.getId());
             activityLogService.failure(owner, ActivityType.FILE_UPLOAD_FAILED,
                     "Capture upload rejected: Email verification is required before uploading captures.");

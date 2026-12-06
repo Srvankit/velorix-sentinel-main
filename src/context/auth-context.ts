@@ -1,6 +1,13 @@
 import { createContext } from "react";
 
-import type { AuthSession, AuthUser, LoginRequest, RegisterRequest, UserRole } from "@/types/auth";
+import type {
+  AuthSession,
+  AuthUser,
+  LoginRequest,
+  RegisterRequest,
+  RegisterResponse,
+  UserRole,
+} from "@/types/auth";
 
 export interface AuthContextValue {
   user: AuthUser | null;
@@ -12,7 +19,7 @@ export interface AuthContextValue {
   sessionExpired: boolean;
   login: (payload: LoginRequest) => Promise<AuthUser | null>;
   /** Submits account registration and dispatches a verification email. */
-  register: (payload: RegisterRequest) => Promise<void>;
+  register: (payload: RegisterRequest) => Promise<RegisterResponse | null>;
   logout: () => Promise<void>;
   /** Exchange the refresh token for a fresh session. */
   refreshSession: () => Promise<void>;

@@ -1,6 +1,7 @@
 package com.velorix.sentinel.controller;
 
 import com.velorix.sentinel.common.ApiResponse;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.constants.ApiConstants;
 import com.velorix.sentinel.dto.auth.AuthResponse;
 import com.velorix.sentinel.dto.auth.ChangePasswordRequest;
@@ -11,6 +12,7 @@ import com.velorix.sentinel.dto.auth.LoginRequest;
 import com.velorix.sentinel.dto.auth.OAuthExchangeRequest;
 import com.velorix.sentinel.dto.auth.RefreshTokenRequest;
 import com.velorix.sentinel.dto.auth.RegisterRequest;
+import com.velorix.sentinel.dto.auth.RegisterResponse;
 import com.velorix.sentinel.dto.auth.ResendVerificationRequest;
 import com.velorix.sentinel.dto.auth.ResetPasswordRequest;
 import com.velorix.sentinel.dto.auth.UserResponse;
@@ -24,6 +26,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -46,9 +49,16 @@ public class AuthController {
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
 
     private final AuthService authService;
+    private final AuthProperties authProperties;
 
     public AuthController(AuthService authService) {
+        this(authService, new AuthProperties(true));
+    }
+
+    @Autowired
+    public AuthController(AuthService authService, AuthProperties authProperties) {
         this.authService = authService;
+        this.authProperties = authProperties != null ? authProperties : new AuthProperties(true);
     }
 
     @PostMapping("/register")
@@ -58,9 +68,16 @@ public class AuthController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Registration request received"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation failed")
     })
-    public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<ApiResponse<RegisterResponse>> register(@Valid @RequestBody RegisterRequest request) {
         log.debug("Registration requested");
         authService.register(request);
+        if (!authProperties.isEmailVerificationRequired()) {
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(ApiResponse.success(
+                            new RegisterResponse(false),
+                            "Account created. You may sign in now.",
+                            HttpStatus.CREATED));
+        }
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success(null, "If eligible, a verification link has been sent.", HttpStatus.CREATED));
     }

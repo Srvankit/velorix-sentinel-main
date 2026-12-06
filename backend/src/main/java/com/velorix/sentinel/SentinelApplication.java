@@ -1,6 +1,7 @@
 package com.velorix.sentinel;
 
 import com.velorix.sentinel.config.properties.AppProperties;
+import com.velorix.sentinel.config.properties.AuthProperties;
 import com.velorix.sentinel.config.properties.BetaProperties;
 import com.velorix.sentinel.config.properties.CorsProperties;
 import com.velorix.sentinel.config.properties.DetectionProperties;
@@ -28,7 +29,8 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
         DetectionProperties.class,
         RetentionProperties.class,
         RateLimitProperties.class,
-        BetaProperties.class})
+        BetaProperties.class,
+        AuthProperties.class})
 public class SentinelApplication {
 
     public static void main(String[] args) {
