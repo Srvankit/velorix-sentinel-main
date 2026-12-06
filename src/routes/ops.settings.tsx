@@ -68,7 +68,7 @@ function ObservabilitySettingsPage() {
               <span
                 className={
                   flag.enabled
-                    ? "rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-400"
+                    ? "rounded-md bg-success/10 px-2 py-0.5 font-mono text-[10px] text-success"
                     : "rounded-md bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
                 }
               >

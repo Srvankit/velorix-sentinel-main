@@ -98,7 +98,7 @@ function TacticRow({
                       className={cn(
                         "shrink-0 rounded-full border px-2 py-0.5 text-[11px]",
                         technique.coverage === "in-progress"
-                          ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
+                          ? "border-warning/40 bg-warning/10 text-warning"
                           : "border-border bg-muted/40 text-muted-foreground",
                       )}
                     >

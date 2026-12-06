@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import type { PostureBand, TrendDirection } from "@/types/governance";
 
 const BAND_TONE: Record<PostureBand, string> = {
-  STRONG: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-  MODERATE: "text-amber-400 border-amber-500/30 bg-amber-500/10",
+  STRONG: "text-success border-success/30 bg-success/10",
+  MODERATE: "text-warning border-warning/30 bg-warning/10",
   WEAK: "text-primary border-primary/30 bg-primary/10",
   UNKNOWN: "text-muted-foreground border-border bg-muted/30",
 };

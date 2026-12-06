@@ -30,9 +30,9 @@ export const Route = createFileRoute("/admin/audit")({
 });
 
 const OUTCOME_TONE: Record<AdminAuditEntry["outcome"], string> = {
-  SUCCESS: "text-emerald-400",
+  SUCCESS: "text-success",
   FAILURE: "text-primary",
-  DENIED: "text-amber-400",
+  DENIED: "text-warning",
   PENDING: "text-muted-foreground",
 };
 

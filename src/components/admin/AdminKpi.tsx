@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import type { AdminHealthBand } from "@/types/admin";
 
 const BAND_TONE: Record<AdminHealthBand, string> = {
-  HEALTHY: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-  DEGRADED: "text-amber-400 border-amber-500/30 bg-amber-500/10",
+  HEALTHY: "text-success border-success/30 bg-success/10",
+  DEGRADED: "text-warning border-warning/30 bg-warning/10",
   CRITICAL: "text-primary border-primary/30 bg-primary/10",
   UNKNOWN: "text-muted-foreground border-border bg-muted/30",
 };

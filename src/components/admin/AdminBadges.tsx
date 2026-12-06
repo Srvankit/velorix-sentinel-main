@@ -6,12 +6,12 @@ import type { IntegrationState, PolicyState } from "@/types/admin";
 
 const POLICY_TONE: Record<PolicyState, { tone: string; icon: LucideIcon; label: string }> = {
   ENFORCED: {
-    tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    tone: "border-success/30 bg-success/10 text-success",
     icon: CheckCircle2,
     label: "Enforced",
   },
   MONITORED: {
-    tone: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+    tone: "border-info/30 bg-info/10 text-info",
     icon: Clock,
     label: "Monitored",
   },
@@ -44,10 +44,10 @@ export function PolicyStateBadge({ state }: { state: PolicyState }) {
 
 const INTEGRATION_TONE: Record<IntegrationState, { tone: string; label: string }> = {
   CONNECTED: {
-    tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    tone: "border-success/30 bg-success/10 text-success",
     label: "Connected",
   },
-  AVAILABLE: { tone: "border-sky-500/30 bg-sky-500/10 text-sky-400", label: "Available" },
+  AVAILABLE: { tone: "border-info/30 bg-info/10 text-info", label: "Available" },
   COMING_SOON: { tone: "border-border bg-muted/30 text-muted-foreground", label: "Coming Soon" },
   ERROR: { tone: "border-primary/40 bg-primary/10 text-primary", label: "Error" },
 };

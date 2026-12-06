@@ -279,12 +279,12 @@ export function IncidentTable({
                         type="button"
                         onClick={() => onToggleStar(incident.id)}
                         aria-label={`Star ${incident.reference}`}
-                        className="focus-ring rounded p-1 text-muted-foreground transition-colors hover:text-amber-400"
+                        className="focus-ring rounded p-1 text-muted-foreground transition-colors hover:text-warning"
                       >
                         <Star
                           className={cn(
                             "size-4",
-                            starredIds.includes(incident.id) && "fill-amber-400 text-amber-400",
+                            starredIds.includes(incident.id) && "fill-amber-400 text-warning",
                           )}
                         />
                       </button>

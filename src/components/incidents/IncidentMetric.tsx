@@ -16,7 +16,7 @@ interface IncidentMetricProps {
 const TONE: Record<NonNullable<IncidentMetricProps["tone"]>, string> = {
   default: "text-primary/80",
   critical: "text-primary",
-  positive: "text-emerald-400",
+  positive: "text-success",
 };
 
 /**
